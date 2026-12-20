@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Instrukcja Obsługi — FindDroneID / MyDroneID</title>
+    <title>Instrukcja Obsługi — FindDroneID</title>
     <style>
         :root {
             --primary: #0284c7;
@@ -255,21 +255,24 @@
 
     <main class="main-content">
         <h1>Instrukcja Obsługi Aplikacji</h1>
-        <p class="subtitle">Podręcznik użytkownika dla aplikacji <strong>FindDroneID / MyDroneID</strong> (wersja 0.13.0+)</p>
+        <p class="subtitle">Podręcznik użytkownika dla aplikacji <strong>FindDroneID</strong> (wersja 0.15.0+)</p>
 
         <section id="wstep">
             <h2>1. Wstęp i architektura działania</h2>
-            <p><strong>FindDroneID</strong> to profesjonalny odbiornik i analizator bezpośrednich sygnałów <strong>Remote ID / OpenDroneID</strong> dla urządzeń z systemem Android. Aplikacja umożliwia pasywne wykrywanie bezzałogowych statków powietrznych (dronów) zgodnie z międzynarodowymi normami:</p>
+            <p><strong>FindDroneID</strong> to profesjonalny odbiornik i analizator bezpośrednich sygnałów <strong>Remote ID / OpenDroneID</strong> dla urządzeń z systemem Android. Aplikacja umożliwia pasywne wykrywanie bezzałogowych statków powietrznych (dronów) zgodnie z międzynarodowymi i krajowymi normami:</p>
             <ul>
                 <li><strong>Rozporządzenie Wykonawcze Komisji (UE) 2019/945 i 2019/947</strong> — obowiązek bezpośredniej identyfikacji dronów w europejskiej przestrzeni powietrznej.</li>
-                <li><strong>Standard ASTM F3411</strong> — format przesyłania otwartych danych telemetrycznych.</li>
+                <li><strong>Standard ASTM F3411</strong> — format przesyłania otwartych danych telemetrycznych OpenDroneID (BLE Legacy, BLE Long Range / Coded PHY, Wi-Fi Beacon, Wi-Fi NaN).</li>
+                <li><strong>Standard ASD-STAN prEN 4709-002</strong> — europejska norma techniczna dla bezpośredniej identyfikacji bezzałogowców.</li>
+                <li><strong>Francuski dekret Arrêté du 27 décembre 2019 (French DRI)</strong> — norma bezpośredniej identyfikacji dronów we Francji (ramki rozgłoszeniowe Wi-Fi Beacon z blokiem IE <code>6A:5C:35</code>).</li>
+                <li><strong>Format DJI DroneID</strong> — rozpoznawanie własnościowych ramek rozgłoszeniowych dronów DJI w pasmach Wi-Fi oraz Bluetooth.</li>
             </ul>
 
             <div class="alert alert-info">
-                <strong>Jak telefon odbiera drony?</strong> Aplikacja nie wymaga internetu do wykrywania dronów. Pakiety rozgłoszeniowe są przechwytywane bezpośrednio z otaczających fal radiowych za pomocą:
+                <strong>Jak telefon odbiera drony?</strong> Aplikacja nie wymaga połączenia z internetem do wykrywania dronów. Pakiety rozgłoszeniowe są przechwytywane bezpośrednio z otaczających fal radiowych za pomocą:
                 <ol style="margin-top: 8px;">
                     <li><strong>Bluetooth Low Energy (BLE):</strong> Ramki Service Data (identyfikator <code>0xFFFA</code>) oraz rozszerzone reklamy Bluetooth 5 (Long Range / Coded PHY).</li>
-                    <li><strong>Wi-Fi Beacon:</strong> Ramki rozgłoszeniowe punktów dostępowych z blokiem Vendor Information Elements (IE <code>FA:0B:BC</code>).</li>
+                    <li><strong>Wi-Fi Beacon:</strong> Ramki rozgłoszeniowe punktów dostępowych z blokiem Vendor Information Elements (OpenDroneID IE <code>FA:0B:BC</code>, French DRI IE <code>6A:5C:35</code> oraz DJI DroneID IE <code>26:37:12</code>).</li>
                     <li><strong>Moduł USB ESP32:</strong> Opcjonalny zewnętrzny odbiornik podłączany przez port USB-OTG, zapewniający większy zasięg i jednoczesny nasłuch obu pasm.</li>
                 </ol>
             </div>
@@ -280,24 +283,69 @@
             <p>Po uruchomieniu aplikacji widoczny jest podzielony ekran: na górze <strong>interaktywna mapa</strong>, a na dole <strong>tabela wykrytych sygnałów</strong>.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/01_ekran_glowny.png" alt="Ekran główny aplikacji MyDroneID">
+                <img src="instrukcja_obrazy/01_ekran_glowny.png" alt="Ekran główny aplikacji FindDroneID">
                 <div class="screenshot-caption">Rys. 1: Ekran główny z mapą terenu, przyciskami funkcyjnymi i tabelą sygnałów.</div>
             </div>
 
             <h3>Elementy górnego paska:</h3>
             <ul>
-                <li><strong>Zielona kropka i stan:</strong> Sygnalizuje aktywne skanowanie w tle (usługa pierwszoplanowa).</li>
-                <li><strong>Przycisk „Filtr *”:</strong> Otwiera okno wyboru kategorii urządzeń oraz filtrowania po adresie MAC. Gwiazdka oznacza aktywny filtr.</li>
+                <li><strong>Zielona kropka i stan:</strong> Sygnalizuje aktywne skanowanie w tle (usługa pierwszoplanowa z ciągłym powiadomieniem).</li>
+                <li><strong>Przycisk „Filtr *”:</strong> Otwiera okno wyboru kategorii sygnałów (Drony, Telefony, Inne), kolorów oraz filtrowania po adresie MAC. Gwiazdka (*) oznacza aktywny filtr.</li>
                 <li><strong>Przycisk „Stop / Start”:</strong> Pozwala w dowolnym momencie wstrzymać i wznowić nasłuch radiowy.</li>
-                <li><strong>Menu boczne (☰):</strong> Dostęp do włączania/wyłączania modułów Wi-Fi, BLE, ESP32, alertów oraz terminala.</li>
+                <li><strong>Menu boczne (☰):</strong> Dostęp do włączania/wyłączania modułów Wi-Fi, BLE, ESP32, alertów dźwiękowych, nagrywania sesji oraz terminala.</li>
             </ul>
 
             <h3>Elementy mapy:</h3>
             <ul>
-                <li><strong>Przełącznik „Satelita / Mapa”:</strong> W prawym górnym rogu mapy pozwala natychmiast przełączyć podkład między mapą wektorową (OpenStreetMap) a szczegółowymi zdjęciami satelitarnymi (Esri ArcGIS).</li>
+                <li><strong>Przełącznik „Mapa jasna / Satelita / Teren / Ciemna”:</strong> W prawym górnym rogu mapy pozwala przełączyć podkład między mapą wektorową (OpenFreeMap), terenem, a szczegółowymi zdjęciami satelitarnymi (Esri ArcGIS).</li>
                 <li><strong>Przycisk „Moja pozycja”:</strong> W prawym dolnym rogu mapy; jedno kliknięcie wyśrodkowuje widok na bieżącej lokalizacji Twojego telefonu.</li>
-                <li><strong>Licznik „Drony na mapie”:</strong> Wyświetla aktualną liczbę aktywnych dronów posiadających współrzędne GPS.</li>
+                <li><strong>Licznik „Drony na mapie”:</strong> Wyświetla aktualną liczbę aktywnych dronów posiadających odebrane współrzędne GPS.</li>
             </ul>
+
+            <h3>Tabela sygnałów radiowych:</h3>
+            <p>Pasek podsumowania nad tabelą prezentuje liczbę pokazanych urządzeń względem wszystkich odebranych oraz liczbę wykrytych dronów. Zawiera również trzy kluczowe przyciski:</p>
+            <ul>
+                <li><strong>Przycisk TEST:</strong> Uruchamia wbudowany symulator ruchu dronów do testowania aplikacji bez fizycznego drona w powietrzu.</li>
+                <li><strong>Przycisk CLEAR:</strong> Czyści bufor odebranych sygnałów i pozwala rozpocząć nasłuch od zera.</li>
+                <li><strong>Przycisk Kłódki (🔒 / 🔓):</strong> <em>Blokada kolejności wierszy</em>. Przy włączonej blokadzie nowe pakiety i zmiany sygnału nie przestawiają wierszy na liście. Zapobiega to „ucykaniu” wiersza spod palca podczas próby kliknięcia i analizy drona.</li>
+            </ul>
+
+            <h3>Piktogramy kategorii w tabeli (kolumna „Typ”):</h3>
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>🛸 Dron (potwierdzony)</h4>
+                    <p>Ikona kwadrokoptera. Potwierdzony bezzałogowiec nadający ramki OpenDroneID, French DRI lub DJI DroneID.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🛸? Możliwy dron</h4>
+                    <p>Kwadrokopter ze znakiem zapytania i bursztynowym tłem. Urządzenie zidentyfikowane jako dron po prefiksie MAC producenta (DJI, Parrot, Autel, Skydio), nazwie lub specyfice pakietu.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📱 Telefon</h4>
+                    <p>Piktogram smartfona. Rozpoznany telefon (Apple Continuity: Nearby, AirDrop; Android Quick Share / Nearby; smartfony znanych marek).</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📶 Wi-Fi</h4>
+                    <p>Piktogram fal bezprzewodowych. Standardowe punkty dostępowe i sieci Wi-Fi w otoczeniu.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>🏠 Urządzenie domowe</h4>
+                    <p>Piktogram domku. Urządzenia elektroniki użytkowej, smart home, telewizory, głośniki.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>📡 Inne</h4>
+                    <p>Piktogram masztu radiowego. Pozostałe nieznane sygnały i nadajniki Bluetooth LE.</p>
+                </div>
+            </div>
+
+            <div class="alert alert-tip">
+                <strong>Kolory odległości:</strong>
+                <ul style="margin-top: 6px;">
+                    <li><span class="badge badge-green">Zielony</span> — rzeczywista odległość obliczona z odebranych współrzędnych GPS drona i telefonu.</li>
+                    <li><span class="badge badge-yellow">Pomarańczowy (~X m)</span> — szacowana odległość na podstawie tłumienia mocy sygnału radiowego RSSI (gdy brak GPS).</li>
+                    <li><span class="badge badge-red">Szary</span> — sygnał przedawniony (brak nowych pakietów od dłuższego czasu).</li>
+                </ul>
+            </div>
         </section>
 
         <section id="symulator">
@@ -350,38 +398,39 @@
                 <li><strong>Przypisz kolor:</strong> Nadaje dronowi kolorową kropkę w tabeli (Czerwony, Niebieski, Czarny, Zielony) ułatwiającą grupowanie i filtrowanie.</li>
             </ul>
 
-            <h3>Odczytywane parametry Remote ID:</h3>
+            <h3>Odczytywane parametry i źródła identyfikacji:</h3>
+            <p>FindDroneID łączy dane z wielu warstw protokołu, aby precyzyjnie ustalić tożsamość drona:</p>
             <table>
                 <thead>
                     <tr>
-                        <th>Pole</th>
+                        <th>Pole / Źródło</th>
                         <th>Opis</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
                         <td><strong>Numer seryjny (Basic ID)</strong></td>
-                        <td>Oficjalny identyfikator ANSI/CTA-2063 nadany przez producenta drona.</td>
+                        <td>Oficjalny identyfikator ANSI/CTA-2063-A nadany przez producenta drona. Aplikacja rozpoznaje 4-znakowy kod producenta (np. <code>1581E</code> dla DJI) i mapuje go na oficjalną nazwę firmy.</td>
                     </tr>
                     <tr>
-                        <td><strong>Typ statku</strong></td>
-                        <td>Klasyfikacja platformy (wielowirnikowiec, płatowiec, helikopter itp.).</td>
+                        <td><strong>DJI DroneID / French DRI</strong></td>
+                        <td>Własnościowy typ produktu odczytywany bezpośrednio z ramek DJI lub francuskiego formatu identyfikacji (Arrêté du 27/12/2019).</td>
                     </tr>
                     <tr>
-                        <td><strong>Status</strong></td>
-                        <td>Faza lotu (na ziemi / w powietrzu / lądowanie awaryjne).</td>
+                        <td><strong>Prefiks MAC (OUI)</strong></td>
+                        <td>Gdy brak pakietu Basic ID, aplikacja rozpoznaje producenta po fizycznym adresie sprzętowym OUI (DJI, Parrot, Autel Robotics, Skydio).</td>
                     </tr>
                     <tr>
-                        <td><strong>Wysokość</strong></td>
-                        <td>Wysokość nad poziomem terenu (AGL) oraz wysokość ciśnieniowa/geodezyjna.</td>
+                        <td><strong>Typ platformy i status</strong></td>
+                        <td>Klasyfikacja statku (wielowirnikowiec, płatowiec itp.) oraz faza lotu (na ziemi / w powietrzu / awaria).</td>
                     </tr>
                     <tr>
-                        <td><strong>Prędkość pionowa</strong></td>
-                        <td>Prędkość wznoszenia (+) lub opadania (-) w metrach na sekundę.</td>
+                        <td><strong>Wysokość i prędkość</strong></td>
+                        <td>Wysokość nad poziomem terenu (AGL), wysokość ciśnieniowa/geodezyjna, prędkość pozioma oraz prędkość pionowa wznoszenia/opadania (m/s).</td>
                     </tr>
                     <tr>
-                        <td><strong>ID operatora</strong></td>
-                        <td>Oficjalny numer rejestracyjny pilota w urzędzie lotnictwa (np. POL...).</td>
+                        <td><strong>ID i pozycja operatora</strong></td>
+                        <td>Oficjalny numer rejestracyjny pilota w urzędzie lotnictwa (np. POL...) oraz współrzędne geograficzne pilota/stacji bazowej.</td>
                     </tr>
                 </tbody>
             </table>
@@ -449,7 +498,7 @@
                     <ul>
                         <li><strong>Pauza / Wznów:</strong> Zatrzymuje przewijanie listy w celu spokojnej analizy konkretnego pakietu.</li>
                         <li><strong>Wyczyść:</strong> Czyści bufor terminala.</li>
-                        <li><strong>Zapisz .txt:</strong> Zapisuje cały przechwycony strumień do pliku tekstowego w folderze <code>Pobrane/MyDroneID/</code>.</li>
+                        <li><strong>Zapisz .txt:</strong> Zapisuje cały przechwycony strumień do pliku tekstowego w folderze <code>Pobrane/FindDroneID/</code>.</li>
                     </ul>
                 </li>
             </ul>
@@ -460,18 +509,25 @@
             <p>W gęstym środowisku miejskim telefon odbiera setki domowych urządzeń Wi-Fi i Bluetooth. Panel filtrów pozwala wyselekcjonować wyłącznie interesujące obiekty.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/08_filtry.png" alt="Okno filtrowania sygnałów">
-                <div class="screenshot-caption">Rys. 8: Filtrowanie po kategoriach urządzeń, kolorach i adresie fizycznym MAC.</div>
+                <img src="instrukcja_obrazy/08_filtry.png" alt="Okno filtrowania sygnałów FindDroneID">
+                <div class="screenshot-caption">Rys. 8: Filtrowanie po kategoriach sygnałów, kolorach znaczników i adresie fizycznym MAC.</div>
             </div>
 
             <ul>
-                <li><strong>Kategorie:</strong>
+                <li><strong>Główne kategorie sygnałów:</strong>
                     <ul>
-                        <li><strong>DRONY:</strong> Urządzenia potwierdzone pakietami OpenDroneID.</li>
-                        <li><strong>Wi-Fi / Urządzenia domowe / Inne:</strong> Pozostałe urządzenia radiowe w eterze.</li>
+                        <li><strong>DRONY:</strong> Urządzenia potwierdzone pakietami OpenDroneID, French DRI, DJI DroneID oraz poszlaki (prefiksy MAC producentów dronów, nazwy).</li>
+                        <li><strong>Telefony:</strong> Smartfony w otoczeniu (Apple Continuity, Android Quick Share / Nearby, telefony Samsung, Xiaomi, Huawei, Google itp.).</li>
+                        <li><strong>Inne:</strong> Standardowe sieci Wi-Fi, urządzenia domowe smart home oraz pozostałe sygnały radiowe.</li>
                     </ul>
                 </li>
-                <li><strong>Szybkie przyciski:</strong> Przycisk <em>„Tylko drony”</em> jednym dotknięciem ukrywa cały szum radiowy.</li>
+                <li><strong>Kolory znaczników:</strong> Możliwość filtrowania wg ręcznie przypisanych kolorów (Czerwony, Niebieski, Czarny, Zielony oraz Bez koloru).</li>
+                <li><strong>Szybkie przyciski:</strong>
+                    <ul>
+                        <li><em>„Tylko drony”</em> — jednym dotknięciem zaznacza wyłącznie drony i ukrywa cały szum radiowy.</li>
+                        <li><em>„Wszystkie”</em> — błyskawicznie włącza widoczność wszystkich odebranych urządzeń.</li>
+                    </ul>
+                </li>
                 <li><strong>Wyszukiwanie po adresie MAC:</strong> Wpisz pełny lub częściowy adres (np. <code>60:60:1F</code>), aby odnaleźć konkretny nadajnik.</li>
             </ul>
         </section>
@@ -482,7 +538,7 @@
             <ul>
                 <li><strong>Eksport trasy lotu (KML / GPX):</strong> W menu bocznym kliknij <em>„Zapisz ślad”</em>. Zapisane pliki KML/GPX można zaimportować do Google Earth, QGIS lub programów nawigacyjnych.</li>
                 <li><strong>Zapis logu terminala (.txt):</strong> W oknie terminala kliknij <em>„Zapisz .txt”</em>.</li>
-                <li><strong>Lokalizacja plików w telefonie:</strong> Pamięć wewnętrzna &rarr; folder <code>Pobrane/MyDroneID/</code> (lub <code>Download/MyDroneID/</code>).</li>
+                <li><strong>Lokalizacja plików w telefonie:</strong> Pamięć wewnętrzna &rarr; folder <code>Pobrane/FindDroneID/</code> (lub <code>Download/FindDroneID/</code>).</li>
             </ul>
         </section>
 

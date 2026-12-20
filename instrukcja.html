@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instrukcja Obsługi — FindDroneID / MyDroneID</title>
+    <style>
+        :root {
+            --primary: #0284c7;
+            --primary-dark: #0369a1;
+            --primary-light: #e0f2fe;
+            --accent: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --text: #0f172a;
+            --text-muted: #64748b;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --sidebar-width: 280px;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+        .sidebar {
+            width: var(--sidebar-width);
+            background: #ffffff;
+            border-right: 1px solid var(--border);
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            overflow-y: auto;
+            padding: 24px 16px;
+        }
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px 48px;
+            max-width: 1050px;
+        }
+        @media (max-width: 900px) {
+            .sidebar { display: none; }
+            .main-content { margin-left: 0; padding: 24px 16px; }
+        }
+        .brand {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .nav-list {
+            list-style: none;
+        }
+        .nav-list li {
+            margin-bottom: 8px;
+        }
+        .nav-list a {
+            display: block;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 6px 10px;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .nav-list a:hover {
+            color: var(--primary);
+            background: var(--bg);
+        }
+        .nav-list a.active {
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            font-weight: 600;
+        }
+        h1 {
+            font-size: 2.4rem;
+            color: var(--text);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+        h2 {
+            font-size: 1.6rem;
+            color: var(--primary-dark);
+            margin-top: 48px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--border);
+        }
+        h3 {
+            font-size: 1.2rem;
+            color: var(--text);
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+        p, ul, ol {
+            margin-bottom: 16px;
+            font-size: 1rem;
+        }
+        ul, ol {
+            padding-left: 24px;
+        }
+        li {
+            margin-bottom: 8px;
+        }
+        .alert {
+            padding: 16px 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 0.95rem;
+        }
+        .alert-info {
+            background-color: #f0f9ff;
+            border-left: 4px solid var(--primary);
+            color: #0369a1;
+        }
+        .alert-tip {
+            background-color: #f0fdf4;
+            border-left: 4px solid var(--accent);
+            color: #166534;
+        }
+        .alert-warning {
+            background-color: #fffbeb;
+            border-left: 4px solid var(--warning);
+            color: #b45309;
+        }
+        .screenshot-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 24px 0;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .screenshot-card img {
+            max-width: 100%;
+            height: auto;
+            max-height: 650px;
+            border-radius: 10px;
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1);
+        }
+        .screenshot-caption {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            text-align: center;
+            font-style: italic;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+            margin: 20px 0;
+        }
+        .feature-item {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+        }
+        .feature-item h4 {
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            font-size: 1rem;
+        }
+        .feature-item p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        th, td {
+            border: 1px solid var(--border);
+            padding: 12px 16px;
+            text-align: left;
+            font-size: 0.92rem;
+        }
+        th {
+            background: #f1f5f9;
+            font-weight: 600;
+            color: var(--text);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .badge-green { background: #dcfce7; color: #15803d; }
+        .badge-yellow { background: #fef9c3; color: #a16207; }
+        .badge-red { background: #fee2e2; color: #b91c1c; }
+        .badge-blue { background: #e0f2fe; color: #0369a1; }
+        footer {
+            margin-top: 60px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<div class="layout">
+    <nav class="sidebar">
+        <a href="#" class="brand">🛸 FindDroneID</a>
+        <ul class="nav-list">
+            <li><a href="#wstep">1. Wstęp i architektura</a></li>
+            <li><a href="#ekran-glowny">2. Ekran główny i mapa</a></li>
+            <li><a href="#symulator">3. Tryb symulatora (TEST)</a></li>
+            <li><a href="#szczegoly-drona">4. Szczegóły drona i akcje</a></li>
+            <li><a href="#kod-qr">5. Udostępnianie pozycji (QR)</a></li>
+            <li><a href="#menu-modulow">6. Menu modułów i alerty</a></li>
+            <li><a href="#terminal">7. Terminal ramek HEX</a></li>
+            <li><a href="#filtry">8. Zaawansowane filtry</a></li>
+            <li><a href="#eksport">9. Zapis i eksport danych</a></li>
+            <li><a href="#faq">10. Pytania i rozwiązywanie problemów</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <h1>Instrukcja Obsługi Aplikacji</h1>
+        <p class="subtitle">Podręcznik użytkownika dla aplikacji <strong>FindDroneID / MyDroneID</strong> (wersja 0.13.0+)</p>
+
+        <section id="wstep">
+            <h2>1. Wstęp i architektura działania</h2>
+            <p><strong>FindDroneID</strong> to profesjonalny odbiornik i analizator bezpośrednich sygnałów <strong>Remote ID / OpenDroneID</strong> dla urządzeń z systemem Android. Aplikacja umożliwia pasywne wykrywanie bezzałogowych statków powietrznych (dronów) zgodnie z międzynarodowymi normami:</p>
+            <ul>
+                <li><strong>Rozporządzenie Wykonawcze Komisji (UE) 2019/945 i 2019/947</strong> — obowiązek bezpośredniej identyfikacji dronów w europejskiej przestrzeni powietrznej.</li>
+                <li><strong>Standard ASTM F3411</strong> — format przesyłania otwartych danych telemetrycznych.</li>
+            </ul>
+
+            <div class="alert alert-info">
+                <strong>Jak telefon odbiera drony?</strong> Aplikacja nie wymaga internetu do wykrywania dronów. Pakiety rozgłoszeniowe są przechwytywane bezpośrednio z otaczających fal radiowych za pomocą:
+                <ol style="margin-top: 8px;">
+                    <li><strong>Bluetooth Low Energy (BLE):</strong> Ramki Service Data (identyfikator <code>0xFFFA</code>) oraz rozszerzone reklamy Bluetooth 5 (Long Range / Coded PHY).</li>
+                    <li><strong>Wi-Fi Beacon:</strong> Ramki rozgłoszeniowe punktów dostępowych z blokiem Vendor Information Elements (IE <code>FA:0B:BC</code>).</li>
+                    <li><strong>Moduł USB ESP32:</strong> Opcjonalny zewnętrzny odbiornik podłączany przez port USB-OTG, zapewniający większy zasięg i jednoczesny nasłuch obu pasm.</li>
+                </ol>
+            </div>
+        </section>
+
+        <section id="ekran-glowny">
+            <h2>2. Ekran główny i mapa</h2>
+            <p>Po uruchomieniu aplikacji widoczny jest podzielony ekran: na górze <strong>interaktywna mapa</strong>, a na dole <strong>tabela wykrytych sygnałów</strong>.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/01_ekran_glowny.png" alt="Ekran główny aplikacji MyDroneID">
+                <div class="screenshot-caption">Rys. 1: Ekran główny z mapą terenu, przyciskami funkcyjnymi i tabelą sygnałów.</div>
+            </div>
+
+            <h3>Elementy górnego paska:</h3>
+            <ul>
+                <li><strong>Zielona kropka i stan:</strong> Sygnalizuje aktywne skanowanie w tle (usługa pierwszoplanowa).</li>
+                <li><strong>Przycisk „Filtr *”:</strong> Otwiera okno wyboru kategorii urządzeń oraz filtrowania po adresie MAC. Gwiazdka oznacza aktywny filtr.</li>
+                <li><strong>Przycisk „Stop / Start”:</strong> Pozwala w dowolnym momencie wstrzymać i wznowić nasłuch radiowy.</li>
+                <li><strong>Menu boczne (☰):</strong> Dostęp do włączania/wyłączania modułów Wi-Fi, BLE, ESP32, alertów oraz terminala.</li>
+            </ul>
+
+            <h3>Elementy mapy:</h3>
+            <ul>
+                <li><strong>Przełącznik „Satelita / Mapa”:</strong> W prawym górnym rogu mapy pozwala natychmiast przełączyć podkład między mapą wektorową (OpenStreetMap) a szczegółowymi zdjęciami satelitarnymi (Esri ArcGIS).</li>
+                <li><strong>Przycisk „Moja pozycja”:</strong> W prawym dolnym rogu mapy; jedno kliknięcie wyśrodkowuje widok na bieżącej lokalizacji Twojego telefonu.</li>
+                <li><strong>Licznik „Drony na mapie”:</strong> Wyświetla aktualną liczbę aktywnych dronów posiadających współrzędne GPS.</li>
+            </ul>
+        </section>
+
+        <section id="symulator">
+            <h2>3. Tryb symulatora (TEST)</h2>
+            <p>Nie masz w pobliżu fizycznego drona? Aplikacja posiada wbudowany, zaawansowany symulator generujący rzeczywiste ramki OpenDroneID.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/02_symulator_test.png" alt="Wybór liczby dronów testowych">
+                <div class="screenshot-caption">Rys. 2: Okno konfiguracji symulatora testowego.</div>
+            </div>
+
+            <p>Aby uruchomić symulator:</p>
+            <ol>
+                <li>Nad tabelą kliknij przycisk <strong>TEST</strong>.</li>
+                <li>Wybierz liczbę symulowanych maszyn: <strong>1, 2, 3, 4</strong> lub tryb <strong>Losowo (1–4 + kolejny po 30 s)</strong>.</li>
+                <li>Drony natychmiast pojawią się na mapie oraz w tabeli, poruszając się ze zmienną prędkością i wysokością.</li>
+            </ol>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/03_drony_na_mapie.png" alt="Drony na mapie satelitarnej">
+                <div class="screenshot-caption">Rys. 3: Symulowane drony na zdjęciach satelitarnych — widoczne ikony dronów oraz pozycje pilotów.</div>
+            </div>
+
+            <div class="alert alert-tip">
+                <strong>Oznaczenia na mapie:</strong>
+                <ul style="margin-top: 6px;">
+                    <li><strong>Ikona kwadrokoptera:</strong> Aktualna pozycja drona w powietrzu.</li>
+                    <li><strong>Ikona sylwetki człowieka (pilota):</strong> Lokalizacja operatora odczytana z komunikatów System Remote ID.</li>
+                    <li><strong>Niebieska linia:</strong> Łączy drona z jego operatorem, pozwalając błyskawicznie ustalić, skąd jest sterowany.</li>
+                    <li><strong>Kolorowy ślad przelotu:</strong> Historia trasy lotu ze zmianą koloru zależną od wysokości n.p.t.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="szczegoly-drona">
+            <h2>4. Szczegóły drona i akcje</h2>
+            <p>Kliknięcie wiersza drona w tabeli lub kliknięcie drona na mapie otwiera panel szczegółowych danych telemetrycznych oraz dostępnych akcji.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/04_szczegoly_drona.png" alt="Szczegóły drona i opcje Remote ID">
+                <div class="screenshot-caption">Rys. 4: Okno szczegółów drona, modyfikacji etykiety i parametrów lotu.</div>
+            </div>
+
+            <h3>Dostępne opcje:</h3>
+            <ul>
+                <li><strong>📍 Pokaż na mapie:</strong> Wyśrodkowuje mapę na wybranym dronie, rysuje czerwoną obwódkę oraz linię do pilota.</li>
+                <li><strong>✏️ Zmień nazwę:</strong> Pozwala nadać dronowi własną, przyjazną nazwę roboczą (np. <em>„Inspekcja dachu”</em>).</li>
+                <li><strong>Pokaż ślad przelotu:</strong> Włącza lub wyłącza rysowanie dotychczasowej trajektorii lotu.</li>
+                <li><strong>🔗 Generuj kod QR lokalizacji:</strong> Generuje kod QR z bezpośrednią pozycją geograficzną drona lub pilota.</li>
+                <li><strong>Przypisz kolor:</strong> Nadaje dronowi kolorową kropkę w tabeli (Czerwony, Niebieski, Czarny, Zielony) ułatwiającą grupowanie i filtrowanie.</li>
+            </ul>
+
+            <h3>Odczytywane parametry Remote ID:</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Pole</th>
+                        <th>Opis</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Numer seryjny (Basic ID)</strong></td>
+                        <td>Oficjalny identyfikator ANSI/CTA-2063 nadany przez producenta drona.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Typ statku</strong></td>
+                        <td>Klasyfikacja platformy (wielowirnikowiec, płatowiec, helikopter itp.).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Status</strong></td>
+                        <td>Faza lotu (na ziemi / w powietrzu / lądowanie awaryjne).</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wysokość</strong></td>
+                        <td>Wysokość nad poziomem terenu (AGL) oraz wysokość ciśnieniowa/geodezyjna.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Prędkość pionowa</strong></td>
+                        <td>Prędkość wznoszenia (+) lub opadania (-) w metrach na sekundę.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ID operatora</strong></td>
+                        <td>Oficjalny numer rejestracyjny pilota w urzędzie lotnictwa (np. POL...).</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <section id="kod-qr">
+            <h2>5. Udostępnianie pozycji przez kod QR</h2>
+            <p>Funkcja kodu QR umożliwia natychmiastowe przekazanie dokładnych współrzędnych GPS drona lub pilota innej osobie (np. służbom porządkowym lub drugiemu obserwatorowi) bez konieczności przepisywania cyfr.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/05_kod_qr.png" alt="Udostępnianie lokalizacji kodem QR">
+                <div class="screenshot-caption">Rys. 5: Kod QR z wyborem lokalizacji Dron / Pilot otwierający Google Maps.</div>
+            </div>
+
+            <ol>
+                <li>W oknie drona kliknij <strong>Generuj kod QR lokalizacji</strong>.</li>
+                <li>Wybierz przyciskiem, czy chcesz udostępnić pozycję <strong>Drona</strong>, czy <strong>Pilota</strong>.</li>
+                <li>Druga osoba skanuje kod aparatem telefonu — telefon od razu otworzy punkt nawigacyjny w Google Maps.</li>
+            </ol>
+        </section>
+
+        <section id="menu-modulow">
+            <h2>6. Menu modułów i alerty</h2>
+            <p>Kliknięcie ikony menu (<strong>☰</strong>) w prawym górnym rogu rozwija panel kontrolny odbiorników radiowych i powiadomień.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/06_menu_glowne.png" alt="Menu statusu modułów">
+                <div class="screenshot-caption">Rys. 6: Status modułów Wi-Fi, BLE, ESP32 oraz włącznik alertów dźwiękowych.</div>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-item">
+                    <h4>Przełączniki Wi-Fi / Bluetooth</h4>
+                    <p>Umożliwiają niezależne wyłączenie lub włączenie skanowania danego pasma radiowego.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Moduł USB ESP32</h4>
+                    <p>Pokazuje stan połączenia z zewnętrznym odbiornikiem. Po wpięciu kabla USB OTG moduł wykrywany jest automatycznie.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Alert nowego drona</h4>
+                    <p>Gdy opcja jest aktywna, pojawienie się nowego drona wyzwala dwutonowy sygnał dźwiękowy (ding-dong) oraz kartę potwierdzenia.</p>
+                </div>
+                <div class="feature-item">
+                    <h4>Pokaż terminal</h4>
+                    <p>Przełącza do podglądu surowych odebranych pakietów radiowych na żywo.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="terminal">
+            <h2>7. Terminal ramek HEX</h2>
+            <p>Narzędzie diagnostyczne dla inżynierów i radioamatorów. Wyświetla w czasie rzeczywistym wszystkie odebrane pakiety radiowe.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/07_terminal.png" alt="Terminal surowych ramek radiowych">
+                <div class="screenshot-caption">Rys. 7: Podgląd ramek telemetrycznych, zrzut bajtów HEX oraz siła sygnału RSSI.</div>
+            </div>
+
+            <ul>
+                <li><strong>Szczegóły pakietu:</strong> Dokładny czas odebrania, medium transmisyjne (<code>[BLE]</code>, <code>[WIFI]</code>, <code>[ESP32]</code>), moc sygnału (<code>dBm</code>) oraz adres MAC.</li>
+                <li><strong>Odkodowane parametry:</strong> ID, współrzędne geograficzne, wysokość, prędkość i ID operatora.</li>
+                <li><strong>Zrzut HEX:</strong> Pełna zawartość binarna odebranej wiadomości.</li>
+                <li><strong>Przyciski:</strong>
+                    <ul>
+                        <li><strong>Pauza / Wznów:</strong> Zatrzymuje przewijanie listy w celu spokojnej analizy konkretnego pakietu.</li>
+                        <li><strong>Wyczyść:</strong> Czyści bufor terminala.</li>
+                        <li><strong>Zapisz .txt:</strong> Zapisuje cały przechwycony strumień do pliku tekstowego w folderze <code>Pobrane/MyDroneID/</code>.</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <section id="filtry">
+            <h2>8. Zaawansowane filtry</h2>
+            <p>W gęstym środowisku miejskim telefon odbiera setki domowych urządzeń Wi-Fi i Bluetooth. Panel filtrów pozwala wyselekcjonować wyłącznie interesujące obiekty.</p>
+
+            <div class="screenshot-card">
+                <img src="instrukcja_obrazy/08_filtry.png" alt="Okno filtrowania sygnałów">
+                <div class="screenshot-caption">Rys. 8: Filtrowanie po kategoriach urządzeń, kolorach i adresie fizycznym MAC.</div>
+            </div>
+
+            <ul>
+                <li><strong>Kategorie:</strong>
+                    <ul>
+                        <li><strong>DRONY:</strong> Urządzenia potwierdzone pakietami OpenDroneID.</li>
+                        <li><strong>Wi-Fi / Urządzenia domowe / Inne:</strong> Pozostałe urządzenia radiowe w eterze.</li>
+                    </ul>
+                </li>
+                <li><strong>Szybkie przyciski:</strong> Przycisk <em>„Tylko drony”</em> jednym dotknięciem ukrywa cały szum radiowy.</li>
+                <li><strong>Wyszukiwanie po adresie MAC:</strong> Wpisz pełny lub częściowy adres (np. <code>60:60:1F</code>), aby odnaleźć konkretny nadajnik.</li>
+            </ul>
+        </section>
+
+        <section id="eksport">
+            <h2>9. Zapis i eksport danych</h2>
+            <p>Aplikacja szanuje Twoją prywatność i niczego nie wysyła do chmury. Wszelkie operacje zapisu wykonujesz lokalnie:</p>
+            <ul>
+                <li><strong>Eksport trasy lotu (KML / GPX):</strong> W menu bocznym kliknij <em>„Zapisz ślad”</em>. Zapisane pliki KML/GPX można zaimportować do Google Earth, QGIS lub programów nawigacyjnych.</li>
+                <li><strong>Zapis logu terminala (.txt):</strong> W oknie terminala kliknij <em>„Zapisz .txt”</em>.</li>
+                <li><strong>Lokalizacja plików w telefonie:</strong> Pamięć wewnętrzna &rarr; folder <code>Pobrane/MyDroneID/</code> (lub <code>Download/MyDroneID/</code>).</li>
+            </ul>
+        </section>
+
+        <section id="faq">
+            <h2>10. Pytania i rozwiązywanie problemów (FAQ)</h2>
+
+            <h3>Dlaczego aplikacja wymaga uprawnienia do Lokalizacji?</h3>
+            <p>System Android ze względów bezpieczeństwa wymaga uprawnienia precyzyjnej lokalizacji do wykonywania skanów Bluetooth LE i Wi-Fi. Dodatkowo lokalizacja jest niezbędna do wyliczania odległości telefonu od drona i nanoszenia pozycji użytkownika na mapie.</p>
+
+            <h3>Czy aplikacja wykrywa wszystkie drony?</h3>
+            <p>Aplikacja wykrywa wszystkie drony nadające sygnały <strong>Direct Remote ID</strong> (obowiązkowe dla dronów z nadaną klasą C1, C2, C3, C5, C6 w Unii Europejskiej oraz dronów z zewnętrznymi modułami nadawczymi RID). Starsze drony bez modułu Remote ID nie emitują takich pakietów.</p>
+
+            <h3>Jak zwiększyć zasięg odbioru?</h3>
+            <p>Wbudowane anteny telefonów komórkowych mają zasięg BLE rzędu 100–300 metrów. Aby odbierać sygnały z odległości 1–2 kilometrów, podłącz do telefonu płytkę deweloperską <strong>ESP32-C3</strong> z zewnętrzną anteną prętową przez kabel USB-OTG.</p>
+        </section>
+
+        <footer>
+            &copy; 2026 Cezary Stańczyk &bull; FindDroneID / MyDroneID &bull; <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>
+        </footer>
+    </main>
+</div>
+
+</body>
+</html>

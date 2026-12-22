@@ -1,9 +1,9 @@
-# Polityka prywatności — FindDroneID
+﻿# Polityka prywatności — FindDroneID
 
-**Wersja:** 0.20.0  
+**Wersja:** 0.22.0  
 **Data:** 22.12.2026
 
-Dokument dotyczy aplikacji FindDroneID 0.20.0 (pakiet `pl.finddroneid.finddroneid`),
+Dokument dotyczy aplikacji FindDroneID 0.22.0 (pakiet `pl.finddroneid.finddroneid`),
 w tym wersji zainstalowanej z Google Play. Wersja angielska: [PRIVACY.md](PRIVACY.md).
 
 W skrócie: aplikacja nie ma kont użytkowników, reklam ani analityki. Wykryte
@@ -18,7 +18,7 @@ wysyłane są wyłącznie żądania mapy.
 | Sygnały Bluetooth i Wi-Fi z otoczenia | skanowanie radiowe (uruchamiane przez użytkownika) | wykrywanie dronów (OpenDroneID, DJI DroneID, French DRI) oraz opcjonalne filtrowanie telefonów i innych urządzeń w pamięci bieżącej |
 | Dane Remote ID | transmisja drona | numer seryjny, producent/model, pozycja i wysokość drona, pozycja i ID operatora |
 | Nazwy i kolory nadane dronom | wpisuje użytkownik | oznaczanie dronów w tabeli i na mapie |
-| Kierunek telefonu | czujnik obrotu (kompas), tylko przy otwartym oknie drona | strzałki wskazujące kierunek do drona i pilota; nie są zapisywane |
+| Kierunek telefonu | czujnik obrotu (kompas), tylko przy otwartym oknie drona lub podczas śledzenia drona na mapie | strzałki wskazujące kierunek do drona i pilota; nie są zapisywane |
 
 Dane Remote ID są z założenia nadawane publicznie (rozporządzenie UE 2019/945,
 ASTM F3411, French DRI). Mogą jednak zawierać pozycję operatora, czyli osoby
@@ -103,8 +103,7 @@ prywatności: <https://github.com/cezary2025/finddroneid-web>
 
 ## Kontakt
 
-Wydawca: autor projektu FindDroneID
-(<https://github.com/cezary2025/MyDroneID>). Pytania dotyczące prywatności:
-zgłoszenie w repozytorium (<https://github.com/cezary2025/MyDroneID/issues>
-lub <https://github.com/cezary2025/finddroneid-web/issues>)
+Wydawca: Cezary Stańczyk, autor aplikacji FindDroneID. Pytania dotyczące prywatności:
+
+zgłoszenie w repozytorium (<https://github.com/cezary2025/finddroneid-web/issues>)
 albo adres e-mail podany na stronie aplikacji w Google Play.

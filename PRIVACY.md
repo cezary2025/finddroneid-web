@@ -1,9 +1,9 @@
-# Privacy policy — FindDroneID
+﻿# Privacy policy — FindDroneID
 
-**Version:** 0.20.0  
+**Version:** 0.22.0  
 **Date:** 22.12.2026
 
-This document applies to FindDroneID 0.20.0 (package `pl.finddroneid.finddroneid`), including
+This document applies to FindDroneID 0.22.0 (package `pl.finddroneid.finddroneid`), including
 the version installed from Google Play. Polish version (authoritative):
 [PRYWATNOSC.md](PRYWATNOSC.md).
 
@@ -18,7 +18,7 @@ and settings stay on the phone. Only map tile requests go to the internet.
 | Bluetooth and Wi-Fi signals nearby | radio scanning (started by the user) | detecting drones (OpenDroneID, DJI DroneID, French DRI) and optionally filtering phones and other nearby devices in live memory |
 | Remote ID data | drone broadcast | drone serial number, manufacturer/model, position and height, operator position and ID |
 | Names and colours given to drones | entered by the user | marking drones in the table and on the map |
-| Phone heading | rotation sensor (compass), only while a drone window is open | arrows pointing to the drone and pilot; not stored |
+| Phone heading | rotation sensor (compass), only while a drone window is open or a drone is followed on the map | arrows pointing to the drone and pilot; not stored |
 
 Remote ID data is broadcast publicly by design (EU Regulation 2019/945,
 ASTM F3411, French DRI). It may, however, include the position of the operator,
@@ -102,8 +102,5 @@ Changes are published in this file and in the privacy policy website repository:
 
 ## Contact
 
-Publisher: the author of the FindDroneID project
-(<https://github.com/cezary2025/MyDroneID>). Privacy questions: open an issue in
-the repository (<https://github.com/cezary2025/MyDroneID/issues>
-or <https://github.com/cezary2025/finddroneid-web/issues>) or use the
+Publisher: Cezary Stańczyk, author of the FindDroneID application. Privacy questions: open an issue at <https://github.com/cezary2025/finddroneid-web/issues> or use the
 e-mail address shown on the app's Google Play page.

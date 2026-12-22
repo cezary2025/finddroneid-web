@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | Polityka Prywatności — FindDroneID / MyDroneID</title>
-    <meta name="description" content="Privacy Policy for FindDroneID / MyDroneID Android application. Covers location, Bluetooth, OpenDroneID, and data safety compliance.">
+    <title>Privacy Policy | Polityka Prywatności — FindDroneID</title>
+    <meta name="description" content="Privacy Policy for FindDroneID Android application (pl.finddroneid.finddroneid). Covers location, Bluetooth, Wi-Fi, Remote ID, local session storage, and data safety compliance.">
     <style>
         :root {
             --primary: #0284c7;
@@ -134,6 +134,7 @@
             border: 1px solid var(--border);
             padding: 10px 12px;
             text-align: left;
+            vertical-align: top;
         }
         th {
             background-color: var(--bg);
@@ -158,6 +159,12 @@
         a:hover {
             text-decoration: underline;
         }
+        code {
+            background: var(--bg);
+            padding: 1px 5px;
+            border-radius: 4px;
+            font-size: 0.88em;
+        }
         footer {
             margin-top: 40px;
             padding-top: 16px;
@@ -177,9 +184,9 @@
 
     <div class="header">
         <div class="app-title">
-            <h1>FindDroneID / MyDroneID</h1>
-            <p>Application ID: <code>app.mydroneid</code> (and <code>pl.finddroneid.finddroneid</code>)</p>
-            <span class="badge">Effective Date: March 17, 2026</span>
+            <h1>FindDroneID</h1>
+            <p>Application ID: <code>pl.finddroneid.finddroneid</code> &bull; Version: 0.20.0</p>
+            <span class="badge">Date / Data: 22.12.2026</span>
         </div>
         <div class="lang-switch">
             <button class="lang-btn active" id="btn-en" onclick="setLang('en')">🇬🇧 English</button>
@@ -189,218 +196,286 @@
 
     <!-- ENGLISH VERSION -->
     <div id="content-en">
+        <p>This document applies to FindDroneID 0.20.0 (package <code>pl.finddroneid.finddroneid</code>), including the version installed from Google Play.</p>
+
         <div class="callout callout-info">
-            <strong>Privacy Summary:</strong> FindDroneID / MyDroneID operates with privacy by design. We do not collect, sell, or transmit any personal data to our own servers. All radio scanning (BLE, Wi-Fi, USB) and device GPS location data remain exclusively on your phone and are processed in memory during app operation.
+            <strong>In short:</strong> the app has no accounts, ads or analytics. Detected drones, sessions and settings stay on the phone. Only map tile requests go to the internet.
         </div>
 
         <h2>1. Data Controller</h2>
         <p>The controller of your personal data according to applicable data protection regulations (including EU GDPR) is:</p>
         <ul>
-            <li><strong>Developer / Entity:</strong> Cezary Stańczyk</li>
+            <li><strong>Publisher / Developer:</strong> Cezary Stańczyk (author of the FindDroneID project)</li>
             <li><strong>Contact Email:</strong> <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a></li>
+            <li><strong>Repository:</strong> <a href="https://github.com/cezary2025/MyDroneID" target="_blank" rel="noopener">github.com/cezary2025/MyDroneID</a></li>
             <li><strong>Country:</strong> Poland</li>
         </ul>
 
-        <h2>2. Purpose of the Application</h2>
-        <p>FindDroneID is an open receiver and diagnostic tool for OpenDroneID / Remote ID direct broadcast signals (under ASTM F3411 and EU Regulations 2019/945 and 2019/947). It allows users to detect and display publicly broadcast flight data from unmanned aircraft systems (drones) operating in public airspace.</p>
-
-        <h2>3. Sensitive Permissions and Data Processing</h2>
-        <p>The application requests access to specific device capabilities solely for technical operation:</p>
-
+        <h2>2. Data the app processes</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Permission / Data</th>
-                    <th>Technical Purpose</th>
-                    <th>Storage & Transmission</th>
+                    <th>Data</th>
+                    <th>Source</th>
+                    <th>Purpose</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Precise Location</strong><br>(<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)</td>
-                    <td>Used in the foreground to:
-                        <ul>
-                            <li>Compute relative distance and bearing to detected drones</li>
-                            <li>Display your phone's position on the map</li>
-                            <li>Satisfy Android OS requirements for Bluetooth LE and Wi-Fi radio beacon scanning</li>
-                        </ul>
-                    </td>
-                    <td><strong>Never uploaded or stored remotely.</strong> Processed strictly in volatile memory (RAM) and deleted immediately when the application or session is cleared/closed.</td>
+                    <td><strong>Phone location</strong></td>
+                    <td>Android system location services: GPS, network, the combined "fused" provider (location permission)</td>
+                    <td>Distance to drones, position on the map, comparing distance with signal strength in the trust assessment (on the phone)</td>
                 </tr>
                 <tr>
-                    <td><strong>Bluetooth & Nearby Devices</strong><br>(<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>)</td>
-                    <td>Receives unencrypted Bluetooth Low Energy (BLE) advertisement packets containing OpenDroneID broadcast frames.</td>
-                    <td>Processed in RAM. No connection or pairing is made with remote devices.</td>
+                    <td><strong>Bluetooth and Wi-Fi signals nearby</strong></td>
+                    <td>Radio scanning (started by the user)</td>
+                    <td>Detecting drones (OpenDroneID, DJI DroneID, French DRI) and optionally filtering phones and other nearby devices in live memory</td>
                 </tr>
                 <tr>
-                    <td><strong>Wi-Fi State</strong><br>(<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>)</td>
-                    <td>Triggers local Wi-Fi scans to detect Remote ID Vendor Information Elements (IE) in Wi-Fi beacon frames.</td>
-                    <td>Processed in RAM. The app does not connect to any Wi-Fi networks.</td>
+                    <td><strong>Remote ID data</strong></td>
+                    <td>Drone broadcast</td>
+                    <td>Drone serial number, manufacturer/model, position and height, operator position and ID</td>
                 </tr>
                 <tr>
-                    <td><strong>USB Device Access</strong><br>(<code>android.hardware.usb.host</code>)</td>
-                    <td>Allows the app to read serial telemetry when an external ESP32 receiver board is connected via USB-OTG.</td>
-                    <td>Data stays strictly on the device.</td>
+                    <td><strong>Names and colours given to drones</strong></td>
+                    <td>Entered by the user</td>
+                    <td>Marking drones in the table and on the map</td>
                 </tr>
                 <tr>
-                    <td><strong>Foreground Service</strong><br>(<code>FOREGROUND_SERVICE_LOCATION</code>, <code>CONNECTED_DEVICE</code>)</td>
-                    <td>Enables continuous radio scanning and audio alerts when the phone screen is turned off or while using other apps.</td>
-                    <td>Displays an ongoing system notification with an instant stop control.</td>
+                    <td><strong>Phone heading</strong></td>
+                    <td>Rotation sensor (compass), only while a drone window is open</td>
+                    <td>Arrows pointing to the drone and pilot; not stored</td>
                 </tr>
             </tbody>
         </table>
+        <p>Remote ID data is broadcast publicly by design (EU Regulation 2019/945, ASTM F3411, French DRI). It may, however, include the position of the operator, who is a natural person.</p>
 
-        <h2>4. OpenDroneID / Remote ID Data</h2>
-        <p>Under international aviation regulations, drones broadcast telemetry unencrypted into public radio frequencies. This data may include:</p>
+        <h2>3. Where data is stored</h2>
         <ul>
-            <li>Drone serial number / registration ID</li>
-            <li>Drone geographical position, altitude, direction, and speed</li>
-            <li>Operator geographical location and Operator ID (which may constitute personal data under EU GDPR)</li>
-        </ul>
-        <p><strong>How we handle this data:</strong> FindDroneID only acts as a passive radio receiver. The application does not upload, log, or centralize drone or operator data to any server or cloud database. All received packets exist solely in volatile device memory.</p>
-
-        <h2>5. Local Data Storage & User Exports</h2>
-        <ul>
-            <li><strong>Temporary Session:</strong> All detected devices, trails, and raw frame logs are deleted from memory when the app is closed or when the "Clear" action is triggered.</li>
-            <li><strong>User-Initiated Exports:</strong> If you explicitly choose to export flight paths (KML, GPX) or save the terminal frame log (.txt), these files are written directly to your local device storage (<code>Downloads/MyDroneID/</code>). You maintain full control over these files.</li>
-            <li><strong>Backups:</strong> The application explicitly excludes its operational data from Android Cloud Backups (Google Drive backup) and device migration tools.</li>
+            <li><strong>Live memory:</strong> Signals, positions and trails shown live (including detected phones and other devices when those filters are enabled) are kept only in the phone's memory while the app is running. They disappear when the app is closed (or after the CLEAR button).</li>
+            <li><strong>Recorded sessions:</strong> A session with recording enabled (started from the menu "Record session" or via auto-start) is saved to the app's local database (<code>sessions.db</code>): drones (serial number, operator ID, type, given name and colour), MAC addresses of all their transmitters, flight trails, operator positions, phone positions and events. Other devices (phones, Wi-Fi, others) are only counted; their addresses and names are not saved. Raw Remote ID frames are saved only when this option is enabled in settings.</li>
+            <li><strong>Retention &amp; deletion:</strong> Saved sessions older than the configured period (30 days by default) are deleted automatically. The user can delete any session in the history; uninstalling the app deletes all of them.</li>
+            <li><strong>Session export:</strong> Session export (GPX, KML, CSV, JSON, ZIP) happens only on request: by sharing to an app the user chooses, or by saving to the <code>Downloads/FindDroneID</code> folder. A file for sharing is created in the app's cache.</li>
+            <li><strong>Settings &amp; labels:</strong> App settings (map style, flight direction line, filter, alerts, enabled sources) and the names and colours given to drones are stored in the app's private storage. A name and colour are tied to the drone's serial number or to a fixed transmitter MAC address; nothing is remembered for random addresses. At most 500 labels are kept; the oldest are removed.</li>
+            <li><strong>Offline maps:</strong> Downloaded offline maps are stored in the app's private storage until the user deletes them in "Offline maps" or uninstalls the app.</li>
+            <li><strong>Flight trails:</strong> Flight trails are written to a file only when the user chooses "Save trail". The KML/GPX/GeoJSON file is saved to the <code>Downloads/FindDroneID</code> folder and is then managed by the user.</li>
+            <li><strong>Zone file:</strong> A zone file (GeoJSON or KML) chosen by the user in "Load zones" is copied to the app's private storage and is used only to draw zones on the map and to alert about a drone inside a zone. It can be removed in settings.</li>
+            <li><strong>Backups:</strong> The app does not create cloud backups and does not transfer data to a new device (backup rules exclude all files).</li>
         </ul>
 
-        <h2>6. Third-Party Services and Network Traffic</h2>
-        <p>The application only makes minimal external network requests necessary for map display:</p>
+        <h2>4. What is sent to the internet</h2>
         <ul>
-            <li><strong>Map Tiles (Esri ArcGIS Online):</strong> The map view loads graphical map tiles from Esri servers (<code>https://server.arcgisonline.com/</code>). When downloading tiles, standard HTTP technical metadata (your IP address and User-Agent) is transmitted to Esri. No GPS coordinates of your phone or detected drones are sent to Esri, other than the tile grid coordinates needed to render the visible map quadrant. Please refer to <a href="https://www.esri.com/en-us/privacy/overview" target="_blank" rel="noopener">Esri's Privacy Policy</a>.</li>
-            <li><strong>Google Maps Links (QR Codes):</strong> When you choose to share a location via QR code, the app locally formats a standard Google Maps link (<code>https://www.google.com/maps?q=...</code>). No data is sent until an external device scans and opens that URL.</li>
-            <li><strong>Zero Tracking / Ads:</strong> FindDroneID contains <strong>no advertising SDKs, no behavioral trackers, and no third-party analytics</strong>.</li>
+            <li><strong>Map requests only:</strong> to OpenFreeMap (light, terrain and dark maps and offline maps) and to Esri ArcGIS Online (satellite imagery; see <a href="https://www.esri.com/en-us/privacy/overview" target="_blank" rel="noopener">Esri's Privacy Policy</a>). A request contains the coordinates of the map area being viewed or downloaded, the phone's IP address and the <code>FindDroneID/&lt;version&gt;</code> header. Drone and phone positions are not sent. These requests use HTTPS.</li>
+            <li><strong>Location QR code:</strong> The location QR code contains a Google Maps link; nothing is sent until another person scans the code and opens the link.</li>
+            <li><strong>No tracking or ads:</strong> The app contains no analytics, ads or crash reporting.</li>
         </ul>
 
-        <h2>7. Children's Privacy</h2>
-        <p>FindDroneID is intended for a general audience aged <strong>13 and older</strong> (aviation enthusiasts, pilots, safety personnel). We do not knowingly collect, request, or store any personal information from children under the age of 13 (or under 16 in the European Union).</p>
+        <h2>5. Permissions</h2>
+        <p>The app requests the required permissions once at startup; scanning only starts when the user taps "Start", starts a recorded session from the menu, or enables auto-start in settings.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Permission</th>
+                    <th>Reason</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Location (precise)</strong></td>
+                    <td>Phone position; Android also requires it for Wi-Fi and Bluetooth scan results</td>
+                </tr>
+                <tr>
+                    <td><strong>Nearby devices (Bluetooth)</strong></td>
+                    <td>BLE scanning for Remote ID and nearby signals</td>
+                </tr>
+                <tr>
+                    <td><strong>Wi-Fi (state and scanning)</strong></td>
+                    <td>Reading Wi-Fi Beacon frames (OpenDroneID, DJI DroneID, French DRI)</td>
+                </tr>
+                <tr>
+                    <td><strong>Notifications</strong></td>
+                    <td>Ongoing notification while scanning in the background, and alerts about new drones while the app is not on screen</td>
+                </tr>
+                <tr>
+                    <td><strong>Vibration</strong></td>
+                    <td>Vibration on drone alert (can be turned off)</td>
+                </tr>
+                <tr>
+                    <td><strong>Foreground service</strong></td>
+                    <td>Scanning with the screen off, only during a session started by the user</td>
+                </tr>
+                <tr>
+                    <td><strong>USB</strong></td>
+                    <td>Reading from an ESP32 receiver module</td>
+                </tr>
+                <tr>
+                    <td><strong>Internet</strong></td>
+                    <td>Maps and offline map downloads</td>
+                </tr>
+                <tr>
+                    <td><strong>Network state</strong></td>
+                    <td>"No internet" message and a warning about downloads over mobile data</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>The app does not request background location access (<code>ACCESS_BACKGROUND_LOCATION</code>).</p>
 
-        <h2>8. User Rights (GDPR / RODO)</h2>
-        <p>If you reside in the European Economic Area (EEA), you have rights regarding your personal data under the General Data Protection Regulation (GDPR):</p>
-        <ul>
-            <li>Right to access, rectification, and erasure of personal data.</li>
-            <li>Right to restriction of processing and data portability.</li>
-        </ul>
-        <p>Because the app does not store or transmit personal data to any external server or account database, we do not hold your personal records on any server. If you have questions or concerns regarding data protection in the app, you may contact the controller at: <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>.</p>
+        <h2>6. Children</h2>
+        <p>The app is not directed at children and does not knowingly process children's data.</p>
 
-        <h2>9. Changes to this Policy</h2>
-        <p>We may update this Privacy Policy from time to time. Any updates will be published at this public URL and noted in the application's changelog.</p>
+        <h2>7. User Rights (GDPR)</h2>
+        <p>Because the app does not store or transmit personal data to any external server or account database, all data remains locally on your device under your full control (you can delete sessions in the history, remove exported files from <code>Downloads/FindDroneID</code>, or uninstall the app). If you have any questions regarding data protection, you may contact the controller at <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>.</p>
 
-        <h2>10. Contact</h2>
-        <p>For any questions or inquiries regarding this Privacy Policy, please contact:</p>
-        <p><strong>Cezary Stańczyk</strong><br>Email: <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a></p>
+        <h2>8. Changes to this policy</h2>
+        <p>Changes are published in the project repository and on this website: <a href="https://github.com/cezary2025/finddroneid-web" target="_blank" rel="noopener">github.com/cezary2025/finddroneid-web</a>.</p>
+
+        <h2>9. Contact</h2>
+        <p>Publisher: Cezary Stańczyk, author of the FindDroneID project (<a href="https://github.com/cezary2025/MyDroneID" target="_blank" rel="noopener">github.com/cezary2025/MyDroneID</a>).</p>
+        <p>Privacy questions: open an issue in the repository (<a href="https://github.com/cezary2025/MyDroneID/issues" target="_blank" rel="noopener">MyDroneID/issues</a> or <a href="https://github.com/cezary2025/finddroneid-web/issues" target="_blank" rel="noopener">finddroneid-web/issues</a>) or email <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a> (also shown on the app's Google Play page).</p>
     </div>
 
     <!-- POLISH VERSION -->
     <div id="content-pl" style="display: none;">
+        <p>Dokument dotyczy aplikacji FindDroneID 0.20.0 (pakiet <code>pl.finddroneid.finddroneid</code>), w tym wersji zainstalowanej z Google Play.</p>
+
         <div class="callout callout-info">
-            <strong>Podsumowanie prywatności:</strong> Aplikacja FindDroneID / MyDroneID została zaprojektowana zgodnie z zasadą prywatności w fazie projektowania (privacy by design). Nie gromadzimy, nie sprzedajemy ani nie przesyłamy żadnych danych osobowych na zewnętrzne serwery dewelopera. Skanowanie radiowe (BLE, Wi-Fi, USB) oraz lokalizacja GPS telefonu działają wyłącznie lokalnie w pamięci RAM urządzenia.
+            <strong>W skrócie:</strong> aplikacja nie ma kont użytkowników, reklam ani analityki. Wykryte drony, nagrane sesje i ustawienia zostają wyłącznie na telefonie. Do internetu wysyłane są wyłącznie żądania mapy.
         </div>
 
-        <h2>1. Administrator Danych</h2>
+        <h2>1. Administrator danych</h2>
         <p>Administratorem danych osobowych w rozumieniu przepisów o ochronie danych (w tym RODO) jest:</p>
         <ul>
-            <li><strong>Osoba / Deweloper:</strong> Cezary Stańczyk</li>
-            <li><strong>Adres e-mail do kontaktu:</strong> <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a></li>
+            <li><strong>Wydawca / autor projektu:</strong> Cezary Stańczyk</li>
+            <li><strong>E-mail kontaktowy:</strong> <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a></li>
+            <li><strong>Repozytorium:</strong> <a href="https://github.com/cezary2025/MyDroneID" target="_blank" rel="noopener">github.com/cezary2025/MyDroneID</a></li>
             <li><strong>Kraj:</strong> Polska</li>
         </ul>
 
-        <h2>2. Cel działania aplikacji</h2>
-        <p>FindDroneID to otwarty odbiornik radiowy i narzędzie diagnostyczne dla sygnałów OpenDroneID / Remote ID (zgodnie ze standardem ASTM F3411 oraz Rozporządzeniami UE 2019/945 i 2019/947). Aplikacja służy do wykrywania i wizualizacji publicznie nadawanych parametrów lotu bezzałogowych statków powietrznych (dronów).</p>
-
-        <h2>3. Uprawnienia wrażliwe i przetwarzanie danych</h2>
-        <p>Aplikacja żąda dostępu do wybranych funkcji telefonu wyłącznie w celach technicznych:</p>
-
+        <h2>2. Jakie dane aplikacja przetwarza</h2>
         <table>
             <thead>
                 <tr>
-                    <th>Uprawnienie / Dane</th>
-                    <th>Cel techniczny</th>
-                    <th>Przechowywanie i przesyłanie</th>
+                    <th>Dane</th>
+                    <th>Skąd</th>
+                    <th>Po co</th>
                 </tr>
             </thead>
             <tbody>
                 <tr>
-                    <td><strong>Dokładna Lokalizacja</strong><br>(<code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code>)</td>
-                    <td>Wykorzystywana na pierwszym planie w celu:
-                        <ul>
-                            <li>Obliczenia odległości i kierunku od telefonu do wykrytego drona</li>
-                            <li>Wskazania pozycji użytkownika na mapie</li>
-                            <li>Spełnienia wymogów systemu Android do skanowania radiowego BLE i Wi-Fi</li>
-                        </ul>
-                    </td>
-                    <td><strong>Nigdy nie jest wysyłana na zewnątrz ani trwale zapisywana.</strong> Przetwarzana wyłącznie w ulotnej pamięci RAM i usuwana po wyczyszczeniu lub zamknięciu aplikacji.</td>
+                    <td><strong>Lokalizacja telefonu</strong></td>
+                    <td>Systemowe usługi lokalizacji Androida: GPS, sieć, dostawca łączony „fused” (uprawnienie lokalizacji)</td>
+                    <td>Odległość do drona, położenie na mapie, porównanie odległości z siłą sygnału w ocenie wiarygodności (na telefonie)</td>
                 </tr>
                 <tr>
-                    <td><strong>Bluetooth i Urządzenia w pobliżu</strong><br>(<code>BLUETOOTH_SCAN</code>, <code>BLUETOOTH_CONNECT</code>)</td>
-                    <td>Odbiór nieszyfrowanych pakietów rozgłoszeniowych Bluetooth Low Energy (BLE) zawierających ramki OpenDroneID.</td>
-                    <td>Przetwarzanie w pamięci RAM. Aplikacja nie nawiązuje połączeń ani nie paruje się z obcymi urządzeniami.</td>
+                    <td><strong>Sygnały Bluetooth i Wi-Fi z otoczenia</strong></td>
+                    <td>Skanowanie radiowe (uruchamiane przez użytkownika)</td>
+                    <td>Wykrywanie dronów (OpenDroneID, DJI DroneID, French DRI) oraz opcjonalne filtrowanie telefonów i innych urządzeń w pamięci bieżącej</td>
                 </tr>
                 <tr>
-                    <td><strong>Stan sieci Wi-Fi</strong><br>(<code>ACCESS_WIFI_STATE</code>, <code>CHANGE_WIFI_STATE</code>)</td>
-                    <td>Wykonywanie skanowania pasma Wi-Fi w celu odbioru ramek Vendor Information Elements (IE) z danymi Remote ID.</td>
-                    <td>Przetwarzanie w RAM. Aplikacja nie łączy się z żadnymi sieciami Wi-Fi.</td>
+                    <td><strong>Dane Remote ID</strong></td>
+                    <td>Transmisja drona</td>
+                    <td>Numer seryjny, producent/model, pozycja i wysokość drona, pozycja i ID operatora</td>
                 </tr>
                 <tr>
-                    <td><strong>Dostęp do USB</strong><br>(<code>android.hardware.usb.host</code>)</td>
-                    <td>Umożliwia odczyt danych telemetrycznych z zewnętrznego modułu ESP32 podłączonego przez kabel USB-OTG.</td>
-                    <td>Dane pozostają wyłącznie w telefonie.</td>
+                    <td><strong>Nazwy i kolory nadane dronom</strong></td>
+                    <td>Wpisuje użytkownik</td>
+                    <td>Oznaczanie dronów w tabeli i na mapie</td>
                 </tr>
                 <tr>
-                    <td><strong>Usługa pierwszoplanowa</strong><br>(<code>FOREGROUND_SERVICE_LOCATION</code>, <code>CONNECTED_DEVICE</code>)</td>
-                    <td>Zapewnia ciągłe skanowanie oraz alerty dźwiękowe przy wygaszonym ekranie lub podczas korzystania z innych aplikacji.</td>
-                    <td>Wyświetla stałe powiadomienie systemowe z przyciskiem zatrzymania usługi.</td>
+                    <td><strong>Kierunek telefonu</strong></td>
+                    <td>Czujnik obrotu (kompas), tylko przy otwartym oknie drona</td>
+                    <td>Strzałki wskazujące kierunek do drona i pilota; nie są zapisywane</td>
                 </tr>
             </tbody>
         </table>
+        <p>Dane Remote ID są z założenia nadawane publicznie (rozporządzenie UE 2019/945, ASTM F3411, French DRI). Mogą jednak zawierać pozycję operatora, czyli osoby fizycznej.</p>
 
-        <h2>4. Dane OpenDroneID / Remote ID</h2>
-        <p>Zgodnie z przepisami lotniczymi drony nadają w otwartą przestrzeń radiową nieszyfrowane komunikaty. Dane te mogą zawierać:</p>
+        <h2>3. Gdzie dane są przechowywane</h2>
         <ul>
-            <li>Numer seryjny drona / numer rejestracyjny operatora</li>
-            <li>Położenie geograficzne drona, wysokość, kierunek i prędkość</li>
-            <li>Położenie geograficzne pilota/operatora oraz identyfikator operatora (będące danymi osobowymi w rozumieniu RODO)</li>
-        </ul>
-        <p><strong>Sposób postępowania z tymi danymi:</strong> Aplikacja działa wyłącznie jako pasywny odbiornik radiowy. Dane te nie są nigdzie przesyłane, gromadzone w bazach danych ani profilowane. Znajdują się wyłącznie w pamięci operacyjnej telefonu podczas działania sesji.</p>
-
-        <h2>5. Zapisywanie danych i eksport</h2>
-        <ul>
-            <li><strong>Tymczasowość sesji:</strong> Wykryte urządzenia, ślady i podgląd ramek znikają z pamięci po zamknięciu aplikacji lub naciśnięciu przycisku „CLEAR”.</li>
-            <li><strong>Eksport na żądanie użytkownika:</strong> Jeśli użytkownik kliknie opcję zapisu śladu (KML, GPX) lub logu terminala (.txt), plik jest zapisywany w lokalnym katalogu urządzenia (<code>Pobrane/MyDroneID/</code>). Użytkownik zachowuje pełną kontrolę nad tymi plikami.</li>
-            <li><strong>Kopie zapasowe:</strong> Aplikacja posiada reguły wykluczające jej dane z automatycznych kopii zapasowych w chmurze (Google Drive backup) i migracji systemowej.</li>
+            <li><strong>Pamięć bieżąca:</strong> Sygnały, pozycje i ślady widoczne na żywo (w tym wykryte telefony i inne urządzenia po włączeniu odpowiednich filtrów) znajdują się wyłącznie w pamięci telefonu w czasie działania aplikacji. Po jej zamknięciu (lub po przycisku CLEAR) znikają.</li>
+            <li><strong>Nagrane sesje:</strong> Sesja z włączonym nagrywaniem (uruchamiana z menu „Nagraj sesję” lub przy włączonym autostarcie) jest zapisywana w lokalnej bazie danych aplikacji (<code>sessions.db</code>): wykryte drony (numer seryjny, ID operatora, typ, nadana nazwa i kolor), adresy MAC ich nadajników, ślady lotów, pozycje operatorów, pozycje telefonu oraz zdarzenia. Pozostałe urządzenia (telefony, Wi-Fi, inne) są jedynie zliczane — ich adresy i nazwy nie są zapisywane. Surowe ramki Remote ID zapisywane są tylko wtedy, gdy ta opcja jest włączona w ustawieniach.</li>
+            <li><strong>Retencja i usuwanie:</strong> Zapisane sesje starsze niż ustawiony okres (domyślnie 30 dni) są usuwane automatycznie. Użytkownik może usunąć dowolną sesję w historii; odinstalowanie aplikacji usuwa wszystkie dane.</li>
+            <li><strong>Eksport sesji:</strong> Eksport sesji (GPX, KML, CSV, JSON, ZIP) odbywa się wyłącznie na żądanie: przez udostępnienie do wybranej aplikacji lub zapis w folderze <code>Pobrane/FindDroneID</code>. Plik do udostępnienia powstaje w pamięci podręcznej aplikacji.</li>
+            <li><strong>Ustawienia i etykiety:</strong> Ustawienia aplikacji (styl mapy, kierunek lotu, filtr, alerty, włączone źródła) oraz nazwy i kolory nadane dronom są zapisywane w prywatnej pamięci aplikacji. Nazwa i kolor są powiązane z numerem seryjnym drona albo stałym adresem MAC nadajnika; dla losowych adresów nic nie jest zapamiętywane. Przechowywanych jest maksymalnie 500 etykiet (najstarsze są usuwane).</li>
+            <li><strong>Mapy offline:</strong> Pobrane mapy offline są przechowywane w prywatnej pamięci aplikacji do czasu ich usunięcia w „Mapy offline” lub odinstalowania aplikacji.</li>
+            <li><strong>Ślady lotów:</strong> Ślady lotów trafiają do pliku tylko wtedy, gdy użytkownik wybierze „Zapisz ślad”. Plik KML/GPX/GeoJSON jest zapisywany w folderze <code>Pobrane/FindDroneID</code> i dalej zarządza nim użytkownik.</li>
+            <li><strong>Plik stref:</strong> Plik stref (GeoJSON lub KML) wskazany przez użytkownika w „Wczytaj strefy” jest kopiowany do prywatnej pamięci aplikacji i służy tylko do rysowania stref na mapie i alertu o dronie w strefie. Można go usunąć w ustawieniach.</li>
+            <li><strong>Kopie zapasowe:</strong> Aplikacja nie tworzy kopii zapasowych w chmurze i nie przenosi danych na nowe urządzenie (reguły kopii wykluczają wszystkie pliki).</li>
         </ul>
 
-        <h2>6. Usługi podmiotów trzecich i ruch sieciowy</h2>
-        <p>Aplikacja łączy się z internetem wyłącznie w celu pobierania podkładu mapy:</p>
+        <h2>4. Co jest wysyłane do internetu</h2>
         <ul>
-            <li><strong>Kafelki mapy (Esri ArcGIS Online):</strong> Widok mapy pobiera kafelki graficzne z serwerów Esri (<code>https://server.arcgisonline.com/</code>). Przy żądaniu przesyłane są standardowe dane techniczne HTTP (adres IP, User-Agent). Żadne współrzędne drona ani telefonu nie są przekazywane do Esri (poza indeksem żądanego kafelka graficznego). Więcej informacji: <a href="https://www.esri.com/en-us/privacy/overview" target="_blank" rel="noopener">Polityka prywatności Esri</a>.</li>
-            <li><strong>Kody QR z linkiem do Google Maps:</strong> Wygenerowanie kodu QR odbywa się lokalnie na telefonie (link w formacie <code>https://www.google.com/maps?q=...</code>). Żadne dane nie trafiają do Google, chyba że inna osoba zeskanuje kod i otworzy link w przeglądarce.</li>
-            <li><strong>Brak analityki i reklam:</strong> Aplikacja <strong>nie zawiera żadnych modułów reklamowych, analitycznych (brak Google Analytics, Firebase) ani śledzących zachowanie użytkownika</strong>.</li>
+            <li><strong>Wyłącznie żądania map:</strong> do serwerów OpenFreeMap (mapa jasna, terenu, ciemna oraz mapy offline) oraz Esri ArcGIS Online (zdjęcia satelitarne; <a href="https://www.esri.com/en-us/privacy/overview" target="_blank" rel="noopener">Polityka prywatności Esri</a>). Żądanie zawiera współrzędne oglądanego lub pobieranego obszaru mapy, adres IP telefonu i nagłówek <code>FindDroneID/&lt;wersja&gt;</code>. Pozycje dronów i telefonu nie są wysyłane. Połączenia odbywają się po HTTPS.</li>
+            <li><strong>Kod QR lokalizacji:</strong> Kod QR lokalizacji zawiera odnośnik do Google Maps; nic nie jest wysyłane, dopóki inna osoba nie zeskanuje kodu i nie otworzy odnośnika.</li>
+            <li><strong>Brak analityki i reklam:</strong> Aplikacja nie zawiera analityki, reklam ani raportowania błędów.</li>
         </ul>
 
-        <h2>7. Prywatność dzieci (Children's Privacy)</h2>
-        <p>Aplikacja FindDroneID jest przeznaczona dla osób w wieku <strong>od 13 lat wzwyż</strong> (dla operatorów bezzałogowych statków powietrznych, służb oraz entuzjastów lotnictwa). Świadomie nie gromadzimy ani nie przetwarzamy danych osób poniżej 13. roku życia.</p>
+        <h2>5. Uprawnienia</h2>
+        <p>Aplikacja prosi o wymagane uprawnienia jednorazowo przy uruchomieniu; samo skanowanie rusza dopiero po naciśnięciu „Start”, rozpoczęciu nagrywania sesji w menu albo włączeniu autostartu w ustawieniach.</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Uprawnienie</th>
+                    <th>Powód</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Lokalizacja (dokładna)</strong></td>
+                    <td>Pozycja telefonu; Android wymaga jej też do wyników skanowania Wi-Fi i BLE</td>
+                </tr>
+                <tr>
+                    <td><strong>Urządzenia w pobliżu (Bluetooth)</strong></td>
+                    <td>Skanowanie BLE w poszukiwaniu Remote ID i sygnałów otoczenia</td>
+                </tr>
+                <tr>
+                    <td><strong>Wi-Fi (stan i skanowanie)</strong></td>
+                    <td>Odczyt ramek Wi-Fi Beacon (OpenDroneID, DJI DroneID, French DRI)</td>
+                </tr>
+                <tr>
+                    <td><strong>Powiadomienia</strong></td>
+                    <td>Stałe powiadomienie podczas skanowania w tle oraz alerty o nowych dronach</td>
+                </tr>
+                <tr>
+                    <td><strong>Wibracja</strong></td>
+                    <td>Wibracja przy alercie o dronie (można wyłączyć w ustawieniach)</td>
+                </tr>
+                <tr>
+                    <td><strong>Usługa pierwszoplanowa</strong></td>
+                    <td>Skanowanie przy wygaszonym ekranie, tylko w trakcie aktywnej sesji</td>
+                </tr>
+                <tr>
+                    <td><strong>USB</strong></td>
+                    <td>Odczyt z zewnętrznego odbiornika ESP32</td>
+                </tr>
+                <tr>
+                    <td><strong>Internet</strong></td>
+                    <td>Mapy i pobieranie map offline</td>
+                </tr>
+                <tr>
+                    <td><strong>Stan sieci</strong></td>
+                    <td>Informacja o braku internetu i ostrzeżenie przed pobieraniem przez sieć komórkową</td>
+                </tr>
+            </tbody>
+        </table>
+        <p>Aplikacja nie prosi o dostęp do lokalizacji w tle (<code>ACCESS_BACKGROUND_LOCATION</code>).</p>
 
-        <h2>8. Prawa użytkownika (RODO)</h2>
-        <p>Każdej osobie, której dane dotyczą, przysługują prawa wynikające z przepisów Ogólnego Rozporządzenia o Ochronie Danych (RODO):</p>
-        <ul>
-            <li>Prawo dostępu do danych, ich sprostowania, usunięcia lub ograniczenia przetwarzania.</li>
-            <li>Prawo wniesienia sprzeciwu wobec przetwarzania.</li>
-        </ul>
-        <p>Ponieważ aplikacja nie posiada centralnej bazy danych ani kont użytkowników i przetwarza dane wyłącznie lokalnie na Twoim urządzeniu, usunięcie danych następuje automatycznie w momencie zamknięcia aplikacji lub usunięcia plików z folderu Pobrane. W razie pytań prosimy o kontakt pod adresem: <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>.</p>
+        <h2>6. Dzieci</h2>
+        <p>Aplikacja nie jest skierowana do dzieci i świadomie nie przetwarza danych dzieci.</p>
 
-        <h2>9. Zmiany w Polityce Prywatności</h2>
-        <p>Zastrzegamy sobie prawo do aktualizacji niniejszej polityki prywatności w przypadku zmian w funkcjonalnościach aplikacji lub przepisach prawa. Zaktualizowana wersja będzie zawsze publikowana pod niniejszym adresem URL.</p>
+        <h2>7. Prawa użytkownika (RODO)</h2>
+        <p>Ponieważ aplikacja nie posiada centralnej bazy danych ani kont użytkowników i przetwarza dane wyłącznie lokalnie na Twoim urządzeniu, masz nad nimi pełną kontrolę (możesz usunąć sesje w historii, usunąć wyeksportowane pliki z folderu <code>Pobrane/FindDroneID</code> lub odinstalować aplikację). W razie pytań dotyczących ochrony danych prosimy o kontakt pod adresem: <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>.</p>
 
-        <h2>10. Kontakt</h2>
-        <p>Wszelkie zapytania dotyczące prywatności i ochrony danych należy kierować na adres:</p>
-        <p><strong>Cezary Stańczyk</strong><br>E-mail: <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a></p>
+        <h2>8. Zmiany w polityce prywatności</h2>
+        <p>Zmiany są publikowane w repozytorium projektu oraz na tej stronie: <a href="https://github.com/cezary2025/finddroneid-web" target="_blank" rel="noopener">github.com/cezary2025/finddroneid-web</a>.</p>
+
+        <h2>9. Kontakt</h2>
+        <p>Wydawca: Cezary Stańczyk, autor projektu FindDroneID (<a href="https://github.com/cezary2025/MyDroneID" target="_blank" rel="noopener">github.com/cezary2025/MyDroneID</a>).</p>
+        <p>Pytania dotyczące prywatności: zgłoszenie w repozytorium (<a href="https://github.com/cezary2025/MyDroneID/issues" target="_blank" rel="noopener">MyDroneID/issues</a> lub <a href="https://github.com/cezary2025/finddroneid-web/issues" target="_blank" rel="noopener">finddroneid-web/issues</a>) albo e-mail <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a> (podany również na stronie aplikacji w Google Play).</p>
     </div>
 
     <footer>
-        &copy; 2026 Cezary Stańczyk &bull; FindDroneID / MyDroneID &bull; <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>
+        &copy; 2026 Cezary Stańczyk &bull; FindDroneID &bull; <a href="mailto:info@finddroneid.pl">info@finddroneid.pl</a>
     </footer>
 </div>
 

@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pl">
 <head>
     <meta charset="UTF-8">
@@ -54,6 +54,40 @@
         @media (max-width: 900px) {
             .sidebar { display: none; }
             .main-content { margin-left: 0; padding: 24px 16px; }
+        }
+        @page {
+            size: A4;
+            margin: 14mm;
+        }
+        @media print {
+            body {
+                background-color: #ffffff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .sidebar { display: none !important; }
+            .layout { display: block; }
+            .main-content {
+                margin-left: 0 !important;
+                padding: 0 !important;
+                max-width: 100% !important;
+            }
+            h2, h3 {
+                break-after: avoid;
+                page-break-after: avoid;
+            }
+            .screenshot-card, .alert, .feature-item, tr {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .screenshot-card {
+                box-shadow: none;
+                margin: 16px 0;
+                padding: 14px;
+            }
+            .screenshot-card img {
+                max-height: 540px;
+            }
         }
         .brand {
             font-size: 1.25rem;
@@ -224,6 +258,39 @@
         .badge-yellow { background: #fef9c3; color: #a16207; }
         .badge-red { background: #fee2e2; color: #b91c1c; }
         .badge-blue { background: #e0f2fe; color: #0369a1; }
+
+        /* Interactive pointers */
+        .image-container {
+            position: relative;
+            display: inline-block;
+            max-width: 100%;
+        }
+        .pointer {
+            position: absolute;
+            background: rgba(239, 68, 68, 0.9);
+            color: white;
+            padding: 6px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            pointer-events: none;
+            z-index: 10;
+            white-space: nowrap;
+        }
+        .pointer::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: rgba(239, 68, 68, 0.9);
+            transform: rotate(45deg);
+        }
+        .pointer.left::after { right: -6px; top: 50%; margin-top: -6px; }
+        .pointer.right::after { left: -6px; top: 50%; margin-top: -6px; }
+        .pointer.top::after { bottom: -6px; left: 50%; margin-left: -6px; }
+        .pointer.bottom::after { top: -6px; left: 50%; margin-left: -6px; }
+
         footer {
             margin-top: 60px;
             padding-top: 24px;
@@ -238,7 +305,8 @@
 
 <div class="layout">
     <nav class="sidebar">
-        <a href="#" class="brand">🛸 FindDroneID</a>
+        <a href="index.html" class="brand">🛸 FindDroneID</a>
+        <div style="margin-bottom:14px;"><a href="index.html" style="font-size:0.85rem;color:#0284c7;text-decoration:none;font-weight:600;">&larr; Strona główna</a> &bull; <a href="privacy.html" style="font-size:0.85rem;color:#0284c7;text-decoration:none;font-weight:600;">Prywatność</a></div>
         <ul class="nav-list">
             <li><a href="#wstep">1. Wstęp i architektura</a></li>
             <li><a href="#ekran-glowny">2. Ekran główny i mapa</a></li>
@@ -255,7 +323,7 @@
 
     <main class="main-content">
         <h1>Instrukcja Obsługi Aplikacji</h1>
-        <p class="subtitle">Podręcznik użytkownika dla aplikacji <strong>FindDroneID</strong> (wersja 0.15.0+)</p>
+        <p class="subtitle">Podręcznik użytkownika dla aplikacji <strong>FindDroneID</strong> (wersja 0.20.0+)</p>
 
         <section id="wstep">
             <h2>1. Wstęp i architektura działania</h2>
@@ -283,7 +351,13 @@
             <p>Po uruchomieniu aplikacji widoczny jest podzielony ekran: na górze <strong>interaktywna mapa</strong>, a na dole <strong>tabela wykrytych sygnałów</strong>.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/01_ekran_glowny.png" alt="Ekran główny aplikacji FindDroneID">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/01_ekran_glowny.jpg" alt="Ekran główny aplikacji FindDroneID">
+                    <div class="pointer right" style="top: 4%; left: 20%;">Wersja aplikacji</div>
+                    <div class="pointer bottom" style="top: 11%; right: 6%;">Start / Stop skanowania</div>
+                    <div class="pointer right" style="top: 51.5%; left: 19%;">Przycisk TEST (Symulator)</div>
+                    <div class="pointer top" style="top: 69%; left: 50%; transform: translateX(-50%);">Tabela wykrytych sygnałów</div>
+                </div>
                 <div class="screenshot-caption">Rys. 1: Ekran główny z mapą terenu, przyciskami funkcyjnymi i tabelą sygnałów.</div>
             </div>
 
@@ -299,14 +373,17 @@
             <ul>
                 <li><strong>Przełącznik „Mapa jasna / Satelita / Teren / Ciemna”:</strong> W prawym górnym rogu mapy pozwala przełączyć podkład między mapą wektorową (OpenFreeMap), terenem, a szczegółowymi zdjęciami satelitarnymi (Esri ArcGIS).</li>
                 <li><strong>Przycisk „Moja pozycja”:</strong> W prawym dolnym rogu mapy; jedno kliknięcie wyśrodkowuje widok na bieżącej lokalizacji Twojego telefonu.</li>
+                <li><strong>Przycisk TEST:</strong> W lewym dolnym rogu mapy; uruchamia wbudowany symulator ruchu dronów do testowania aplikacji bez fizycznego drona w powietrzu.</li>
                 <li><strong>Licznik „Drony na mapie”:</strong> Wyświetla aktualną liczbę aktywnych dronów posiadających odebrane współrzędne GPS.</li>
             </ul>
 
             <h3>Tabela sygnałów radiowych:</h3>
-            <p>Pasek podsumowania nad tabelą prezentuje liczbę pokazanych urządzeń względem wszystkich odebranych oraz liczbę wykrytych dronów. Zawiera również trzy kluczowe przyciski:</p>
+            <p>Pasek podsumowania nad tabelą prezentuje liczbę pokazanych urządzeń względem wszystkich odebranych oraz liczbę wykrytych dronów. Zawiera również dwa kluczowe przyciski:</p>
             <ul>
-                <li><strong>Przycisk TEST:</strong> Uruchamia wbudowany symulator ruchu dronów do testowania aplikacji bez fizycznego drona w powietrzu.</li>
                 <li><strong>Przycisk CLEAR:</strong> Czyści bufor odebranych sygnałów i pozwala rozpocząć nasłuch od zera.</li>
+                <li><strong>Przycisk sortowania (⇅):</strong> Menu z kolejnością wierszy: najsilniejszy sygnał, najbliższe, najpierw drony w powietrzu (potem na ziemi, w każdej grupie od najbliższego) albo ostatnio widziane. Sortowanie po kolumnie nadal działa przez dotknięcie jej nagłówka.</li>
+                <li><strong>Druga linia wiersza:</strong> Model drona (np. DJI Mini 4 Pro), gdy da się go ustalić z numeru seryjnego lub z DJI DroneID, a potem sposób wykrycia.</li>
+                <li><strong>Piktogram terminala (<code>&gt;_</code>) w wierszu:</strong> Otwiera terminal ramek tylko dla tego urządzenia (razem z połączonymi z nim nadajnikami, np. BLE i Wi-Fi tego samego drona).</li>
                 <li><strong>Przycisk Kłódki (🔒 / 🔓):</strong> <em>Blokada kolejności wierszy</em>. Przy włączonej blokadzie nowe pakiety i zmiany sygnału nie przestawiają wierszy na liście. Zapobiega to „ucykaniu” wiersza spod palca podczas próby kliknięcia i analizy drona.</li>
             </ul>
 
@@ -345,27 +422,37 @@
                     <li><span class="badge badge-yellow">Pomarańczowy (~X m)</span> — szacowana odległość na podstawie tłumienia mocy sygnału radiowego RSSI (gdy brak GPS).</li>
                     <li><span class="badge badge-red">Szary</span> — sygnał przedawniony (brak nowych pakietów od dłuższego czasu).</li>
                 </ul>
+                <p style="margin-top: 6px;">Kliknięcie komórki odległości przełącza, co jest mierzone: dron ↔ telefon, pilot ↔ telefon albo dron ↔ pilot. Mały piktogram w komórce pokazuje wybrany tryb.</p>
             </div>
         </section>
 
         <section id="symulator">
             <h2>3. Tryb symulatora (TEST)</h2>
             <p>Nie masz w pobliżu fizycznego drona? Aplikacja posiada wbudowany, zaawansowany symulator generujący rzeczywiste ramki OpenDroneID.</p>
+            <p>Symulowane drony mają poprawne numery seryjne z prawdziwymi prefiksami modeli i słowem <code>TEST</code> w środku (np. <code>1581F6Z9TEST00000001</code>), dlatego karta drona pokazuje model (np. DJI Mini 4 Pro) i jego dane.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/02_symulator_test.png" alt="Wybór liczby dronów testowych">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/02_symulator_test.jpg" alt="Wybór liczby dronów testowych">
+                    <div class="pointer top" style="top: 37%; left: 50%; transform: translateX(-50%);">Przyciski wyboru ilości dronów</div>
+                    <div class="pointer bottom" style="top: 54.5%; left: 50%; transform: translateX(-50%);">Tryb losowy</div>
+                </div>
                 <div class="screenshot-caption">Rys. 2: Okno konfiguracji symulatora testowego.</div>
             </div>
 
             <p>Aby uruchomić symulator:</p>
             <ol>
-                <li>Nad tabelą kliknij przycisk <strong>TEST</strong>.</li>
+                <li>W lewym dolnym rogu mapy kliknij przycisk <strong>TEST</strong>.</li>
                 <li>Wybierz liczbę symulowanych maszyn: <strong>1, 2, 3, 4</strong> lub tryb <strong>Losowo (1–4 + kolejny po 30 s)</strong>.</li>
                 <li>Drony natychmiast pojawią się na mapie oraz w tabeli, poruszając się ze zmienną prędkością i wysokością.</li>
             </ol>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/03_drony_na_mapie.png" alt="Drony na mapie satelitarnej">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/03_drony_na_mapie.jpg" alt="Drony na mapie satelitarnej">
+                    <div class="pointer right" style="top: 33%; left: 60%;">Drony testowe na mapie</div>
+                    <div class="pointer top" style="top: 60%; left: 50%; transform: translateX(-50%);">Wpisy w tabeli</div>
+                </div>
                 <div class="screenshot-caption">Rys. 3: Symulowane drony na zdjęciach satelitarnych — widoczne ikony dronów oraz pozycje pilotów.</div>
             </div>
 
@@ -385,7 +472,12 @@
             <p>Kliknięcie wiersza drona w tabeli lub kliknięcie drona na mapie otwiera panel szczegółowych danych telemetrycznych oraz dostępnych akcji.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/04_szczegoly_drona.png" alt="Szczegóły drona i opcje Remote ID">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/04_szczegoly_drona.jpg" alt="Szczegóły drona i opcje Remote ID">
+                    <div class="pointer top" style="top: 12%; left: 50%; transform: translateX(-50%);">Szybkie akcje drona</div>
+                    <div class="pointer right" style="top: 50.5%; left: 58%;">Przypisanie koloru</div>
+                    <div class="pointer bottom" style="top: 83%; left: 50%; transform: translateX(-50%);">Odczytane parametry Remote ID</div>
+                </div>
                 <div class="screenshot-caption">Rys. 4: Okno szczegółów drona, modyfikacji etykiety i parametrów lotu.</div>
             </div>
 
@@ -397,6 +489,8 @@
                 <li><strong>🔗 Generuj kod QR lokalizacji:</strong> Generuje kod QR z bezpośrednią pozycją geograficzną drona lub pilota.</li>
                 <li><strong>Przypisz kolor:</strong> Nadaje dronowi kolorową kropkę w tabeli (Czerwony, Niebieski, Czarny, Zielony) ułatwiającą grupowanie i filtrowanie.</li>
             </ul>
+
+            <p><strong>Dane modelu:</strong> gdy producent i model są rozpoznane, karta pokazuje masę, klasę UE, maksymalną masę startową i czas lotu z listy OpenDroneList (licencja MIT, © Dronetag). Gdy dron nadaje inną klasę niż podana dla modelu, karta to zaznacza.</p>
 
             <h3>Odczytywane parametry i źródła identyfikacji:</h3>
             <p>FindDroneID łączy dane z wielu warstw protokołu, aby precyzyjnie ustalić tożsamość drona:</p>
@@ -441,7 +535,11 @@
             <p>Funkcja kodu QR umożliwia natychmiastowe przekazanie dokładnych współrzędnych GPS drona lub pilota innej osobie (np. służbom porządkowym lub drugiemu obserwatorowi) bez konieczności przepisywania cyfr.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/05_kod_qr.png" alt="Udostępnianie lokalizacji kodem QR">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/05_kod_qr.jpg" alt="Udostępnianie lokalizacji kodem QR">
+                    <div class="pointer top" style="top: 26%; left: 50%; transform: translateX(-50%);">Przełącznik Dron / Pilot</div>
+                    <div class="pointer bottom" style="top: 62%; left: 50%; transform: translateX(-50%);">Kod QR do zeskanowania</div>
+                </div>
                 <div class="screenshot-caption">Rys. 5: Kod QR z wyborem lokalizacji Dron / Pilot otwierający Google Maps.</div>
             </div>
 
@@ -457,7 +555,12 @@
             <p>Kliknięcie ikony menu (<strong>☰</strong>) w prawym górnym rogu rozwija panel kontrolny odbiorników radiowych i powiadomień.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/06_menu_glowne.png" alt="Menu statusu modułów">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/06_menu_glowne.jpg" alt="Menu statusu modułów">
+                    <div class="pointer left" style="top: 22%; right: 54%;">Przełączniki Wi-Fi / BLE / ESP32</div>
+                    <div class="pointer left" style="top: 37%; right: 54%;">Alerty dźwiękowe</div>
+                    <div class="pointer left" style="top: 60%; right: 54%;">Ustawienia, sesje i terminal</div>
+                </div>
                 <div class="screenshot-caption">Rys. 6: Status modułów Wi-Fi, BLE, ESP32 oraz włącznik alertów dźwiękowych.</div>
             </div>
 
@@ -486,7 +589,12 @@
             <p>Narzędzie diagnostyczne dla inżynierów i radioamatorów. Wyświetla w czasie rzeczywistym wszystkie odebrane pakiety radiowe.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/07_terminal.png" alt="Terminal surowych ramek radiowych">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/07_terminal.jpg" alt="Terminal surowych ramek radiowych">
+                    <div class="pointer bottom" style="top: 16.5%; left: 50%; transform: translateX(-50%);">Licznik ramek (dotknij, aby rozebrać)</div>
+                    <div class="pointer top" style="top: 46%; left: 50%; transform: translateX(-50%);">Zrzut HEX i dekodowanie ramki</div>
+                    <div class="pointer bottom" style="top: 88.5%; left: 50%; transform: translateX(-50%);">Przyciski sterowania i eksport (.txt)</div>
+                </div>
                 <div class="screenshot-caption">Rys. 7: Podgląd ramek telemetrycznych, zrzut bajtów HEX oraz siła sygnału RSSI.</div>
             </div>
 
@@ -494,6 +602,7 @@
                 <li><strong>Szczegóły pakietu:</strong> Dokładny czas odebrania, medium transmisyjne (<code>[BLE]</code>, <code>[WIFI]</code>, <code>[ESP32]</code>), moc sygnału (<code>dBm</code>) oraz adres MAC.</li>
                 <li><strong>Odkodowane parametry:</strong> ID, współrzędne geograficzne, wysokość, prędkość i ID operatora.</li>
                 <li><strong>Zrzut HEX:</strong> Pełna zawartość binarna odebranej wiadomości.</li>
+                <li><strong>Inspektor ramki:</strong> Dotknięcie ramki otwiera jej rozbiór: każda wiadomość Remote ID (Basic ID, Location, System, Operator ID…) osobno, z bajtami i odczytanymi polami, oraz cały zrzut HEX z przesunięciami. Przycisk „Kopiuj” kopiuje rozbiór jako tekst.</li>
                 <li><strong>Przyciski:</strong>
                     <ul>
                         <li><strong>Pauza / Wznów:</strong> Zatrzymuje przewijanie listy w celu spokojnej analizy konkretnego pakietu.</li>
@@ -509,7 +618,11 @@
             <p>W gęstym środowisku miejskim telefon odbiera setki domowych urządzeń Wi-Fi i Bluetooth. Panel filtrów pozwala wyselekcjonować wyłącznie interesujące obiekty.</p>
 
             <div class="screenshot-card">
-                <img src="instrukcja_obrazy/08_filtry.png" alt="Okno filtrowania sygnałów FindDroneID">
+                <div class="image-container">
+                    <img src="instrukcja_obrazy/08_filtry.jpg" alt="Okno filtrowania sygnałów FindDroneID">
+                    <div class="pointer right" style="top: 24%; left: 52%;">Filtrowanie kategorii</div>
+                    <div class="pointer right" style="top: 55%; left: 56%;">Filtrowanie koloru</div>
+                </div>
                 <div class="screenshot-caption">Rys. 8: Filtrowanie po kategoriach sygnałów, kolorach znaczników i adresie fizycznym MAC.</div>
             </div>
 
@@ -538,12 +651,22 @@
             <ul>
                 <li><strong>Eksport trasy lotu (KML / GPX):</strong> W menu bocznym kliknij <em>„Zapisz ślad”</em>. Zapisane pliki KML/GPX można zaimportować do Google Earth, QGIS lub programów nawigacyjnych.</li>
                 <li><strong>Zapis logu terminala (.txt):</strong> W oknie terminala kliknij <em>„Zapisz .txt”</em>.</li>
+                <li><strong>Nagrywanie i odtwarzanie sesji:</strong> W menu bocznym wybierz <em>„Nagrywaj sesję”</em>, a później <em>„Historia sesji”</em>. Pod mapą sesji jest oś czasu: pas każdego drona w jego kolorze pokazuje, kiedy był widoczny, a kreski u góry to zdarzenia (czerwone: alerty i utraty drona). Dotknięcie osi przenosi odtwarzanie w to miejsce; przyciski „−10 s” i „+10 s” przesuwają je o 10 sekund.</li>
                 <li><strong>Lokalizacja plików w telefonie:</strong> Pamięć wewnętrzna &rarr; folder <code>Pobrane/FindDroneID/</code> (lub <code>Download/FindDroneID/</code>).</li>
             </ul>
         </section>
 
         <section id="faq">
             <h2>10. Pytania i rozwiązywanie problemów (FAQ)</h2>
+
+            <h3>Gdzie jest przewodnik z pierwszego uruchomienia?</h3>
+            <p>Przy pierwszym uruchomieniu aplikacja pokazuje przewodnik w czterech krokach: co robi aplikacja, po co są uprawnienia (z przyciskiem, który o nie prosi), czym różni się Remote ID w UE i w USA oraz wybór jednostek. Później jest dostępny w menu (☰) jako „Przewodnik”.</p>
+
+            <h3>Co znaczy ostrzeżenie „⚠ podejrzany” przy dronie?</h3>
+            <p>Aplikacja ocenia wiarygodność nadawanych danych, m.in. czy pozycja nie skacze szybciej niż 300 m/s, czy pilot nie jest dalej niż 15 km, czy dron w locie nie nadaje przez ponad 30 s tej samej pozycji czy liczniki wiadomości nie cofają się, jak przy dwóch nadajnikach pod jednym adresem, i czy sygnał nie jest za silny jak na odległość do nadawanej pozycji (nadajnik leżący obok, który podaje pozycję kilka kilometrów dalej). Powody są wypisane w karcie drona. To ocena, a nie dowód fałszerstwa.</p>
+
+            <h3>Skąd odległość w trybie „Cieplej / Zimniej”?</h3>
+            <p>Tryb szukania pokazuje pod siłą sygnału przybliżoną odległość i jej zakres, liczone z siły sygnału, rodzaju łącza (Bluetooth albo Wi-Fi) i mocy nadawania, gdy nadajnik ją podaje. To szacunek: ciało, ściany i drzewa osłabiają sygnał, więc prawdziwa odległość zwykle mieści się w zakresie, ale typowa wartość może się mylić kilkukrotnie. Kierunek „cieplej / zimniej” jest pewniejszy niż sama liczba.</p>
 
             <h3>Dlaczego aplikacja wymaga uprawnienia do Lokalizacji?</h3>
             <p>System Android ze względów bezpieczeństwa wymaga uprawnienia precyzyjnej lokalizacji do wykonywania skanów Bluetooth LE i Wi-Fi. Dodatkowo lokalizacja jest niezbędna do wyliczania odległości telefonu od drona i nanoszenia pozycji użytkownika na mapie.</p>

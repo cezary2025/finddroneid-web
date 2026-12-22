@@ -1,9 +1,9 @@
 # Polityka prywatności — FindDroneID
 
-**Wersja:** 0.15.0  
-**Data:** 20.12.2026
+**Wersja:** 0.20.0  
+**Data:** 22.12.2026
 
-Dokument dotyczy aplikacji FindDroneID 0.15.0 (pakiet `pl.finddroneid.finddroneid`),
+Dokument dotyczy aplikacji FindDroneID 0.20.0 (pakiet `pl.finddroneid.finddroneid`),
 w tym wersji zainstalowanej z Google Play. Wersja angielska: [PRIVACY.md](PRIVACY.md).
 
 W skrócie: aplikacja nie ma kont użytkowników, reklam ani analityki. Wykryte
@@ -14,7 +14,7 @@ wysyłane są wyłącznie żądania mapy.
 
 | Dane | Skąd | Po co |
 |---|---|---|
-| Lokalizacja telefonu | GPS / sieć (uprawnienie lokalizacji) | odległość do drona, położenie na mapie |
+| Lokalizacja telefonu | systemowe usługi lokalizacji Androida: GPS, sieć, dostawca łączony „fused” (uprawnienie lokalizacji) | odległość do drona, położenie na mapie, porównanie odległości z siłą sygnału w ocenie wiarygodności (na telefonie) |
 | Sygnały Bluetooth i Wi-Fi z otoczenia | skanowanie radiowe (uruchamiane przez użytkownika) | wykrywanie dronów (OpenDroneID, DJI DroneID, French DRI) oraz opcjonalne filtrowanie telefonów i innych urządzeń w pamięci bieżącej |
 | Dane Remote ID | transmisja drona | numer seryjny, producent/model, pozycja i wysokość drona, pozycja i ID operatora |
 | Nazwy i kolory nadane dronom | wpisuje użytkownik | oznaczanie dronów w tabeli i na mapie |
@@ -52,8 +52,11 @@ fizycznej.
 - Pobrane mapy offline są przechowywane w prywatnej pamięci aplikacji do czasu
   ich usunięcia w „Mapy offline” lub odinstalowania aplikacji.
 - Ślady lotów trafiają do pliku tylko wtedy, gdy użytkownik wybierze „Zapisz
-  ślad”. Plik KML/GPX jest zapisywany w folderze `Pobrane/FindDroneID` i dalej
-  zarządza nim użytkownik.
+  ślad”. Plik KML/GPX/GeoJSON jest zapisywany w folderze `Pobrane/FindDroneID`
+  i dalej zarządza nim użytkownik.
+- Plik stref (GeoJSON lub KML) wskazany przez użytkownika w „Wczytaj strefy” jest
+  kopiowany do prywatnej pamięci aplikacji i służy tylko do rysowania stref na
+  mapie i alertu o dronie w strefie. Można go usunąć w ustawieniach.
 - Aplikacja nie tworzy kopii zapasowych w chmurze i nie przenosi danych na nowe
   urządzenie (reguły kopii wykluczają wszystkie pliki).
 

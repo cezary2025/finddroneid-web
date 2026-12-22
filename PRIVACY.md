@@ -1,9 +1,9 @@
 # Privacy policy — FindDroneID
 
-**Version:** 0.15.0  
-**Date:** 20.12.2026
+**Version:** 0.20.0  
+**Date:** 22.12.2026
 
-This document applies to FindDroneID 0.15.0 (package `pl.finddroneid.finddroneid`), including
+This document applies to FindDroneID 0.20.0 (package `pl.finddroneid.finddroneid`), including
 the version installed from Google Play. Polish version (authoritative):
 [PRYWATNOSC.md](PRYWATNOSC.md).
 
@@ -14,7 +14,7 @@ and settings stay on the phone. Only map tile requests go to the internet.
 
 | Data | Source | Purpose |
 |---|---|---|
-| Phone location | GPS / network (location permission) | distance to drones, position on the map |
+| Phone location | Android system location services: GPS, network, the combined "fused" provider (location permission) | distance to drones, position on the map, comparing distance with signal strength in the trust assessment (on the phone) |
 | Bluetooth and Wi-Fi signals nearby | radio scanning (started by the user) | detecting drones (OpenDroneID, DJI DroneID, French DRI) and optionally filtering phones and other nearby devices in live memory |
 | Remote ID data | drone broadcast | drone serial number, manufacturer/model, position and height, operator position and ID |
 | Names and colours given to drones | entered by the user | marking drones in the table and on the map |
@@ -51,8 +51,11 @@ who is a natural person.
 - Downloaded offline maps are stored in the app's private storage until the
   user deletes them in "Offline maps" or uninstalls the app.
 - Flight trails are written to a file only when the user chooses "Save trail".
-  The KML/GPX file is saved to the Downloads/FindDroneID folder and is then
-  managed by the user.
+  The KML/GPX/GeoJSON file is saved to the Downloads/FindDroneID folder and is
+  then managed by the user.
+- A zone file (GeoJSON or KML) chosen by the user in "Load zones" is copied to
+  the app's private storage and is used only to draw zones on the map and to
+  alert about a drone inside a zone. It can be removed in settings.
 - The app does not create cloud backups and does not transfer data to a new
   device (backup rules exclude all files).
 
